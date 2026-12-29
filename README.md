@@ -26,3 +26,7 @@ Font: Albert Sans (SIL Open Font License, see `src/fonts/LICENSE`).
 ## SEO
 
 `src/seo.ts` holds the site address, titles, social previews and business details. When you move to your own domain, change `site` there. The sitemap and robots file follow it.
+
+## Analytics
+
+Google Tag Manager is loaded by `src/components/landing/Analytics.tsx`. It runs only on the live site.

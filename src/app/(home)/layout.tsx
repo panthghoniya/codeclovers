@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "lenis/dist/lenis.css";
+import Analytics from "@/components/landing/Analytics";
 import WhatsAppButton from "@/components/landing/WhatsAppButton";
 import { albert } from "@/fonts/albert";
 import { site } from "@/seo";
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         {children}
         <WhatsAppButton />
+        <Analytics live={process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview"} />
       </body>
     </html>
   );
