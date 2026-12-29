@@ -1,6 +1,9 @@
-// Every blog post lives here. To add one, copy a block and change the text.
+// The blog. Longer guides about cost and choosing are in src/posts; the shorter ones are below. To add one, copy a block and change the text.
 // The first post is shown large at the top of the blog page.
 // "scene" picks the drawing: 0 website, 1 store, 2 design, 3 speed, 4 server.
+
+import { choosingPosts } from "@/posts/choosing";
+import { costPosts } from "@/posts/costs";
 
 export type Post = {
   slug: string; // the address: /blog/your-slug
@@ -12,7 +15,12 @@ export type Post = {
   seoTitle: string; // shown on Google, up to about 60 characters
   seoText: string; // shown on Google, up to about 155 characters
   more: { text: string; link: string; href: string }; // closing line with a link to one of our pages
-  sections: { heading: string; text: string[]; list?: string[] }[];
+  answer?: string; // the short answer, shown in a box at the top. AI tools and Google often quote it
+  checked?: string; // the day the prices were checked
+  // In "text", "after" and "answer" you can write links as [words](/address).
+  sections: { heading: string; text: string[]; table?: { head: string[]; rows: string[][] }; list?: string[]; after?: string[] }[];
+  faqs?: { q: string; a: string }[];
+  sources?: { label: string; href: string }[];
 };
 
 export const blog = {
@@ -21,7 +29,7 @@ export const blog = {
   notes: {
     title: ["Where to", "start"],
     items: [
-      { name: "If you have no website yet", text: "Begin with the guide on what to have ready. It explains the content, photos and logins that every project needs, and why one clear goal saves more time than a long list of features. After that, read about Shopify and custom websites to decide which kind of site fits the way you sell." },
+      { name: "If you have no website yet", text: "Begin with the guide on websites for small businesses, then see what a website costs in India. After that, read the guide on what to have ready. It explains the content, photos and logins that every project needs, and why one clear goal saves more time than a long list of features. If you want to sell online, read about Shopify and custom websites to decide which kind of site fits the way you sell." },
       { name: "If your website is not doing its job", text: "Start with speed. A slow page loses people before they read a word, and the usual cause is heavy images, which are simple to fix. If you run a store, the guide on product pages gives you a list to check against your own best seller." },
       { name: "If you have just launched", text: "The first weeks after launch are when small problems show up. Our launch guide covers testing your form, telling Google about your site, keeping facts up to date and protecting your logins." },
       { name: "Who writes these guides", text: "They come from us, the team at Code Clover. We build websites and Shopify stores, and these are the things we explain to clients most often. Each guide takes a few minutes to read and uses plain words. If something is unclear, or you want us to cover a question of your own, send us a message." },
@@ -30,7 +38,7 @@ export const blog = {
   closing: { title: ["Have a", "question?"], text: "Ask Us About Your Own Website" },
 };
 
-export const posts: Post[] = [
+const shortGuides: Post[] = [
   {
     slug: "what-to-have-ready-before-a-website-project",
     topic: "Planning",
@@ -161,9 +169,16 @@ export const posts: Post[] = [
   },
 ];
 
-export const readingTime = (post: Post) => {
-  const words = [post.summary, ...post.sections.flatMap((s) => [s.heading, ...s.text, ...(s.list ?? [])])].join(" ").split(/\s+/).length;
-  return `${Math.max(1, Math.round(words / 200))} min read`;
-};
+export const posts: Post[] = [...costPosts, ...choosingPosts, ...shortGuides];
+
+/** All the words a reader sees in the article. */
+export const wordCount = (post: Post) =>
+  [
+    post.summary, post.answer ?? "",
+    ...post.sections.flatMap((s) => [s.heading, ...s.text, ...(s.table ? [...s.table.head, ...s.table.rows.flat()] : []), ...(s.list ?? []), ...(s.after ?? [])]),
+    ...(post.faqs ?? []).flatMap((f) => [f.q, f.a]),
+  ].join(" ").replace(/\]\([^)]*\)/g, "]").split(/\s+/).filter(Boolean).length;
+
+export const readingTime = (post: Post) => `${Math.max(1, Math.round(wordCount(post) / 200))} min read`;
 
 export const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

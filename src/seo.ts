@@ -29,6 +29,8 @@ export const organization = {
   email: "foundrs.codeclover@gmail.com",
   telephone: "+918460342303",
   address: { "@type": "PostalAddress", addressRegion: "Gujarat", addressCountry: "IN" },
+  areaServed: { "@type": "Country", name: "India" },
+  knowsAbout: ["Website development", "Shopify stores", "Website redesign", "Website speed", "SEO", "Next.js"],
 };
 
 /** Trail shown in search results, such as Blog > Post name. */
