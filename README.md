@@ -11,6 +11,10 @@ Then open http://localhost:3000.
 - `src/content.ts`: home page, menu and footer. The three reviews are placeholders; replace them with real ones.
 - `src/work-content.ts`: projects on the Work page. Screenshots are in `src/assets/work/`.
 - `src/pages-content.ts`: Services, About (partners), Contact and project pages. Partner photos are in `src/assets/team/`.
+- `src/blog-content.ts`: blog posts. Copy a block to add a new one.
+
+**Logo**
+- `public/logo/`: SVG and PNG files, for light and dark backgrounds, one colour, and app icon.
 
 **Code**
 - `src/app/(home)/`: every page, the layout and the styles.

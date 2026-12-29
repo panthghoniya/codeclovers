@@ -1,0 +1,136 @@
+// Every blog post lives here. To add one, copy a block and change the text.
+// The first post is shown large at the top of the blog page.
+// "scene" picks the drawing: 0 website, 1 store, 2 design, 3 speed, 4 server.
+
+export type Post = {
+  slug: string; // the address: /blog/your-slug
+  topic: string;
+  title: string;
+  summary: string;
+  scene: number;
+  sections: { heading: string; text: string[]; list?: string[] }[];
+};
+
+export const blog = {
+  title: ["Before", "you build"],
+  text: "Short, practical guides for business owners who are planning a website or an online store.",
+  closing: { title: ["Have a", "question?"], text: "Ask Us About Your Own Website" },
+};
+
+export const posts: Post[] = [
+  {
+    slug: "what-to-have-ready-before-a-website-project",
+    topic: "Planning",
+    title: "What to have ready before your website project starts",
+    summary: "Most delays come from missing content, not from code. Collect these things first and the build goes much faster.",
+    scene: 0,
+    sections: [
+      { heading: "Decide the one job", text: [
+        "A website can do many things, but one of them matters most. For an exporter it may be a request for a quote. For a clinic it is a booking. For a store it is a sale.",
+        "Write that job down in one sentence. Every page can then be checked against it: does this help the visitor get there, or is it in the way?",
+      ] },
+      { heading: "Collect your content", text: ["Design is easier and better with real words and real photos. You don't need polished text. Rough notes are enough, as long as they are true and complete."], list: [
+        "Your logo, in the largest size you have",
+        "Photos of your products, your place of work and your team",
+        "A list of products or services, with a line about each",
+        "Your phone number, address, email and working hours",
+        "Certificates or client names you have permission to show",
+      ] },
+      { heading: "Find three sites you like", text: [
+        "They don't have to be from your industry. For each one, note what you like: the colours, the way products are shown, how quickly you found the phone number.",
+        "Add one site you dislike as well. It often tells a designer more than the other three.",
+      ] },
+      { heading: "Know who owns your domain", text: [
+        "If you already have a domain, find out where it was bought and who has the login. Many businesses discover on launch day that an old supplier or a former employee holds it.",
+        "The domain should be registered in your name, with an email address you control.",
+      ] },
+      { heading: "Choose one person to decide", text: ["Feedback from five people can point in five directions. Let everyone comment, then have one person send the final list. This saves more time than any tool."] },
+    ],
+  },
+  {
+    slug: "shopify-or-custom-website",
+    topic: "Shopify",
+    title: "Shopify or a custom website: which one do you need?",
+    summary: "The answer depends on what you sell and how people buy it. Here is a simple way to decide.",
+    scene: 1,
+    sections: [
+      { heading: "Start with how people buy", text: [
+        "If customers pick a product, pay and wait for delivery, you need a store. If they ask for a price, a sample or a meeting first, you need a website that brings you inquiries.",
+        "That one difference settles the question for most businesses.",
+      ] },
+      { heading: "When Shopify fits", text: ["Shopify gives you the parts every store needs, ready to use. You pay a monthly fee, and in return you don't have to build or maintain them."], list: [
+        "You sell products at fixed prices",
+        "You want to add products and change prices yourself",
+        "You need stock, orders, discounts and payments in one place",
+        "You want to start selling soon",
+      ] },
+      { heading: "When a custom site fits", text: ["A custom website has no fixed structure, so it can follow the way your business works."], list: [
+        "You sell to other businesses and prices depend on the order",
+        "You offer a service, not a product in a box",
+        "Your brand needs a look or motion that a theme can't give",
+        "You need a feature that a store platform does not offer",
+      ] },
+      { heading: "Compare the running cost", text: [
+        "A store platform has a monthly fee, and some apps add their own. A custom site usually costs more to build and less to run, but changes may need a developer.",
+        "Ask for both numbers, the price to build and the price per year, before you choose.",
+      ] },
+      { heading: "You can change later", text: ["Many businesses begin with a simple site and add a store when orders grow. Keep your product names, photos and descriptions in one organised folder and the move will be much easier."] },
+    ],
+  },
+  {
+    slug: "why-your-website-feels-slow",
+    topic: "Speed",
+    title: "Why your website feels slow, and what to fix first",
+    summary: "You don't need to be technical to find the cause. Start with the images.",
+    scene: 3,
+    sections: [
+      { heading: "Test it like a customer", text: [
+        "Open your site on a phone, on mobile data, in a private window. Your own computer has saved parts of the site already, so it always looks faster to you than to a new visitor.",
+        "Then run the address through PageSpeed Insights, a free tool from Google. It lists the problems it finds, with the largest first.",
+      ] },
+      { heading: "Fix the images first", text: ["A photo straight from a phone can be many times larger than the page needs. Images are a common cause of slow pages, and one of the easiest to fix."], list: [
+        "Resize photos to the size they are shown at",
+        "Save them as WebP or AVIF instead of PNG",
+        "Load images lower on the page only when the visitor gets near them",
+      ] },
+      { heading: "Remove what you don't use", text: ["Chat boxes, sliders, pop-ups and old tracking codes all load on every visit. Make a list of them and ask of each one: did it bring us a customer this year? If nobody knows, take it out and see if anyone notices."] },
+      { heading: "Keep the page still", text: ["Speed is also about how a page behaves while it loads. If a button jumps just as someone taps it, the site feels broken. Giving every image a fixed space on the page prevents this."] },
+      { heading: "Check again after changes", text: ["Sites get slower over time, one photo and one plugin at a time. Repeat the phone test every few months, and after every large update."] },
+    ],
+  },
+  {
+    slug: "what-a-good-product-page-needs",
+    topic: "Design",
+    title: "What a good product page needs",
+    summary: "A buyer can't touch the product. The page has to answer the questions they would ask in a shop.",
+    scene: 2,
+    sections: [
+      { heading: "Show it properly", text: ["Photos do most of the selling. Show the whole product, a close view of the material, and one picture that makes the size clear, such as the product in a hand or being worn. Use the same background and light across your range."] },
+      { heading: "Put the basics together", text: ["Name, price, options and the buy button should be visible together, without hunting. On a phone this takes planning, because the photo wants all the space."] },
+      { heading: "Describe it, then list it", text: ["Begin with two or three sentences about who the product is for and what it is like to use. Follow with the facts in a list."], list: ["Size and weight", "Material or ingredients", "What is in the box", "Care or storage instructions"] },
+      { heading: "Answer the worries", text: ["When will it arrive? What does delivery cost? Can I return it? If the answers are only on a policy page, some buyers will leave to look for them and not come back. Put a short version next to the button."] },
+      { heading: "Use real reviews", text: ["Reviews help because they come from someone who isn't selling. Show the honest ones, including those that are not perfect. If you have none yet, leave the space out until you do."] },
+    ],
+  },
+  {
+    slug: "what-to-do-after-your-website-goes-live",
+    topic: "After launch",
+    title: "What to do after your website goes live",
+    summary: "Launch day is the start. These small habits keep a site useful, safe and easy to find.",
+    scene: 4,
+    sections: [
+      { heading: "Test every way to reach you", text: ["On the first day, send yourself a message through the contact form, tap the phone number on a mobile and place a test order if you have a store. Repeat this once a month. A broken form gives no warning. It just goes quiet."] },
+      { heading: "Tell Google you exist", text: ["Add your site to Google Search Console, which is free. It shows the searches that lead people to you and warns you about pages with problems. If you serve a local area, set up a Google Business Profile as well."] },
+      { heading: "Keep the facts current", text: ["Old prices, last year's offer and a phone number that no longer works cost you trust. Choose a day each month to read your own site from top to bottom."] },
+      { heading: "Protect the logins", text: ["Your website has several keys. Keep a list of them somewhere safe, and turn on two-step login wherever it is offered."], list: ["Domain account", "Hosting account", "Store or website admin", "Business email"] },
+      { heading: "Improve one thing at a time", text: ["After a few weeks you will know which pages people visit and what they ask you about. Pick the most common question and answer it on the site. Then pick the next one."] },
+    ],
+  },
+];
+
+export const readingTime = (post: Post) => {
+  const words = [post.summary, ...post.sections.flatMap((s) => [s.heading, ...s.text, ...(s.list ?? [])])].join(" ").split(/\s+/).length;
+  return `${Math.max(1, Math.round(words / 200))} min read`;
+};
+
+export const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

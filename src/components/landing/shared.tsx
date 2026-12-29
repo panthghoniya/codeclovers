@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { content } from "@/content";
 import { Burst } from "./art";
-import { Heading, PillButton } from "./ui";
+import { Heading, LogoMark, PillButton } from "./ui";
 
 const { logo, nav, cta, footer } = content;
 
@@ -10,8 +10,9 @@ const { logo, nav, cta, footer } = content;
 export function Header({ pills }: { pills?: boolean }) {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-4 lg:px-[2.4vw] lg:pt-[1.1rem] ${pills ? "" : "before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-24 before:mask-[linear-gradient(black_60%,transparent)] before:backdrop-blur-lg lg:before:hidden"}`}>
-      <Link href="/" aria-label="Code Clover home" className={`text-xl leading-[0.85] font-medium tracking-tight lg:text-[1.5rem] ${pills ? "-ml-3 rounded-2xl bg-white px-3 py-2 lg:-ml-3 lg:px-4" : "pt-1"}`}>
-        {logo[0]}<span className="block pl-[1.15em]">{logo[1]}</span>
+      <Link href="/" aria-label="Code Clover home" className={`flex items-center gap-[0.35em] text-[1.05rem] sm:text-xl leading-[0.85] font-medium tracking-tight lg:text-[1.5rem] ${pills ? "-ml-3 rounded-2xl bg-white py-1 pr-3 pl-2 lg:-ml-3 lg:pr-4 lg:pl-3" : ""}`}>
+        <LogoMark className="h-[2.1em] w-auto shrink-0" />
+        <span>{logo[0]}<span className="block">{logo[1]}</span></span>
       </Link>
       <nav className={`flex items-center ${pills ? "gap-1.5 md:gap-2" : "gap-5 lg:gap-9"}`}>
         <ul className={`hidden gap-7 text-base font-medium md:flex lg:gap-9 ${pills ? "h-12 items-center rounded-full bg-white px-7 lg:h-[3.4rem]" : ""}`}>

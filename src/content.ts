@@ -8,6 +8,7 @@ export const content = {
       { label: "Work", href: "/work" },
       { label: "Services", href: "/services" },
       { label: "About", href: "/about" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ], button: { label: "Let's Talk", href: whatsapp } },
   cta: { label: "Start a Project", href: whatsapp },

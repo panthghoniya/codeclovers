@@ -1,3 +1,19 @@
+/** The logo mark: a four-leaf clover whose stem is the slash of </>. Files for other uses are in public/logo. */
+export function LogoMark({ className }: { className?: string }) {
+  const leaf = "M0 0C-9 -15 -41 -26 -41 -54C-41 -71 -28 -80 -16.5 -80C-8 -80 -2.5 -76 0 -69C2.5 -76 8 -80 16.5 -80C28 -80 41 -71 41 -54C41 -26 9 -15 0 0Z";
+  return (
+    <svg aria-hidden viewBox="-4 -2 168 190" className={className}>
+      <g transform="translate(80 80)">
+        <g fill="#94e88c">
+          {[45, 135, 225, 315].map((r) => <path key={r} transform={`rotate(${r}) translate(0 -6)`} d={leaf} />)}
+          <path d="M-66 -14Q-69 0 -66 14H66Q69 0 66 -14ZM-9 -32V60Q0 54 9 60V-32Z" />
+        </g>
+        <path d="M-26 -23L-49 0L-26 23M28 -23L51 0L28 23M9 -27L-22 98" fill="none" stroke="#0b0b0b" strokeWidth="14.5" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+}
+
 export function PillButton({ label, href, small }: { label: string; href: string; small?: boolean }) {
   const external = href.startsWith("http");
   return (
