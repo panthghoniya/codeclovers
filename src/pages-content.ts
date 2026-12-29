@@ -42,7 +42,7 @@ export const about = {
   // To add a photo: put it in src/assets/team, import it above, and add "photo" to the partner.
   partners: [
     {
-      name: "Code Clover", role: "Developer", photo: codeclover,
+      name: "Palak", role: "Developer", photo: codeclover,
       links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/palak-dhalani-b58203345/" }, { label: "Email", href: "mailto:palakdhalani17@gmail.com" }],
     },
     {
