@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -290,7 +290,7 @@ export default function CoderScrollSection() {
                         CYBER_VISION //
                     </div>
                     <nav className="font-mono flex gap-12 text-[10px] tracking-[0.2em] uppercase hidden md:flex">
-                        <Link to="/" className="hover:text-[#00f0ff] transition-colors duration-300">Home</Link>
+                        <Link href="/" className="hover:text-[#00f0ff] transition-colors duration-300">Home</Link>
                         <span className="opacity-50 hover:text-[#00f0ff] hover:opacity-100 cursor-pointer transition-colors duration-300">Docs</span>
                         <span className="opacity-50 hover:text-[#00f0ff] hover:opacity-100 cursor-pointer transition-colors duration-300">Metrics</span>
                     </nav>

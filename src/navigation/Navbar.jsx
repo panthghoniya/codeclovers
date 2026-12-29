@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 
 // ── SVG Icons ─────────────────────────────────────────────
@@ -100,7 +101,7 @@ function FullScreenMenu({ isOpen, onClose }) {
                                 <div key={i} className="overflow-hidden py-1 mb-2">
                                     <motion.div custom={i} variants={linkVariants}>
                                         <Link
-                                            to={link.path}
+                                            href={link.path}
                                             onClick={onClose}
                                             className="group flex items-baseline gap-4 w-fit"
                                         >
@@ -164,12 +165,12 @@ function FullScreenMenu({ isOpen, onClose }) {
 // ── Navbar ────────────────────────────────────────────────────────
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const location = useLocation();
+    const pathname = usePathname();
 
     // Close menu when route changes
     useEffect(() => {
         setIsMenuOpen(false);
-    }, [location.pathname]);
+    }, [pathname]);
 
     // Prevent body scroll when menu is open
     useEffect(() => {
@@ -192,7 +193,7 @@ export default function Navbar() {
 
                     {/* Logo */}
                     <Link
-                        to="/"
+                        href="/"
                         onClick={() => setIsMenuOpen(false)}
                         className="text-2xl font-black tracking-tighter text-white hover:opacity-80 transition-all flex items-baseline relative z-[100]"
                     >

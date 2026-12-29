@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6'; // Correct icon for X/Twitter
 
@@ -59,7 +59,7 @@ export default function Footer() {
                             DIGITAL FUTURE
                         </h2>
                         <Link 
-                            to="/contact" 
+                            href="/contact" 
                             className="bg-white text-black font-bold uppercase tracking-wider text-sm px-8 py-3 rounded-full hover:bg-gray-200 transition-colors duration-300 inline-block"
                         >
                             GET STARTED
@@ -71,36 +71,36 @@ export default function Footer() {
                         {/* Column 1 */}
                         <div className="flex flex-col gap-4">
                             <h4 className="text-white font-bold text-sm mb-2">Services</h4>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Web Design</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Development</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Branding</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Consulting</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Strategy</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Web Design</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Development</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Branding</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Consulting</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Strategy</Link>
                         </div>
                         
                         {/* Column 2 */}
                         <div className="flex flex-col gap-4">
                             <h4 className="text-white font-bold text-sm mb-2">Company</h4>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">About us</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Blog</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Careers</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Cookie Policy</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">About us</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Blog</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Careers</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Cookie Policy</Link>
                         </div>
 
                         {/* Column 3 */}
                         <div className="flex flex-col gap-4">
                             <h4 className="text-white font-bold text-sm mb-2">Resource</h4>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Customers</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Strategic</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">E books & Guides</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Webinar</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Customers</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Strategic</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">E books & Guides</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Webinar</Link>
                         </div>
 
                         {/* Column 4 */}
                         <div className="flex flex-col gap-4">
                             <h4 className="text-white font-bold text-sm mb-2">Support</h4>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Help Center</Link>
-                            <Link to="#" className="text-white/60 hover:text-white text-sm transition-colors">Contact</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Help Center</Link>
+                            <Link href="#" className="text-white/60 hover:text-white text-sm transition-colors">Contact</Link>
                         </div>
                     </div>
 
@@ -111,8 +111,8 @@ export default function Footer() {
                     <p>© {new Date().getFullYear()} Code Clover Studio</p>
                     <p className="flex-1 text-center my-4 md:my-0">All Rights Reserved.</p>
                     <div className="flex gap-6">
-                        <Link to="#" className="hover:text-white transition-colors">Terms of Service</Link>
-                        <Link to="#" className="hover:text-white transition-colors">Privacy Policy</Link>
+                        <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+                        <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
                     </div>
                 </div>
 

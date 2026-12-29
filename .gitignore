@@ -25,3 +25,11 @@ dist-ssr
 
 # Ignore files with problematic name lengths
 src/assets/SEO isn*
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.env*

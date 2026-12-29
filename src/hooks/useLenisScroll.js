@@ -43,13 +43,12 @@ export function useLenisScroll() {
 
         handleHashScroll();
 
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
+        const tick = (time) => lenis.raf(time * 1000);
+        gsap.ticker.add(tick);
 
         return () => {
             lenis.destroy();
-            gsap.ticker.remove(lenis.raf);
+            gsap.ticker.remove(tick);
         };
     }, []);
 }
