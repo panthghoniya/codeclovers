@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Animations from "@/components/landing/Animations";
 import JsonLd from "@/components/landing/JsonLd";
+import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import WorkFan from "@/components/landing/WorkFan";
 import WorkGrid from "@/components/landing/WorkGrid";
@@ -30,6 +31,7 @@ export default function WorkPage() {
         </section>
         <WorkGrid />
         <WorkProcess />
+        <Notes {...work.notes} />
         <Closing {...work.closing} />
       </main>
     </>

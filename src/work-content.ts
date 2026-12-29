@@ -19,7 +19,7 @@ export const projects = [
   { name: "Shapet Induction", type: "Industry", text: "Induction technology for metal industries", url: "https://shapetinduction.com/", image: shapet, panel: "bg-white" },
   { name: "Mahadev Agro", type: "Export", text: "Sesame seed exporter", url: "https://mehadavegroprodcut.vercel.app/", image: mahadev, panel: "bg-white" },
   { name: "Menorita", type: "Stores", text: "Skincare store on Shopify", url: "https://menorita-2.myshopify.com/", image: menorita, panel: "bg-coral" },
-  { name: "Vraj Overseas", type: "Export", text: "Agricultural import and export", url: "https://vraj-overseas.vercel.app/", image: vraj, panel: "bg-leaf" },
+  { name: "Vraj Overseas", type: "Export", text: "Metal scrap import and trading", url: "https://vraj-overseas.vercel.app/", image: vraj, panel: "bg-leaf" },
   { name: "Zolon Hardware", type: "Industry", text: "Aluminium railing maker", url: "https://zolon-hardware.vercel.app/", image: zolon, panel: "bg-white" },
   { name: "Shwasti Holistic", type: "Services", text: "Natural healing and wellness", url: "https://www.shwastiholistic.com/", image: shwasti, panel: "bg-white" },
   { name: "Balaji Wire", type: "Industry", text: "Industrial wire and cable", url: "https://balaji-wire.vercel.app/", image: balaji, panel: "bg-mint" },
@@ -32,6 +32,15 @@ export const work = {
   text: "Saree stores, seed exporters, cable makers and healers. Open any site to see how it works.",
   // The five windows in the opening fan, left to right. The middle one sits in front.
   fan: ["Zolon Hardware", "Menorita", "Lapatola", "Vraj Overseas", "Shwasti Holistic"],
+  notes: {
+    title: ["What each", "site needs"],
+    items: [
+      { name: "Online stores", text: "A store has to show the product clearly and make buying easy. For Lapatola and Menorita that means large photos, simple collections and prices that are easy to find. Both sell things people want to look at closely, sarees and skincare, so the pictures do most of the talking." },
+      { name: "Export and trading companies", text: "An overseas buyer often meets the company on its website first. These sites explain what is supplied, how quality is checked and how to send an enquiry. Mahadev Agro, for example, can be read in several languages because its sesame seeds go to buyers around the world." },
+      { name: "Makers and factories", text: "Manufacturers need to prove they can do the job. We lead with the product range, then the process, the materials and the standards behind it. Zolon Hardware, Balaji Wire and Shapet Induction all follow this order, each with its own look." },
+      { name: "Service businesses", text: "When there is no product to photograph, clear words matter most. A site like Shwasti Holistic has to say what the service is, who provides it and how to book, in a tone that suits the people it is for." },
+    ],
+  },
   processTitle: ["How each one", "gets built"],
   process: [
     { title: "Discover", text: "We learn your brand, your goals and who you sell to." },

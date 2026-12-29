@@ -4,6 +4,7 @@ import { SiteStrip, Statement } from "@/components/landing/AboutMotion";
 import Animations from "@/components/landing/Animations";
 import { Burst } from "@/components/landing/art";
 import JsonLd from "@/components/landing/JsonLd";
+import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import { Heading, PillButton } from "@/components/landing/ui";
 import { about } from "@/pages-content";
@@ -65,6 +66,8 @@ export default function AboutPage() {
             ))}
           </ul>
         </section>
+
+        <Notes {...about.notes} className="bg-white" />
 
         <section className="overflow-x-clip bg-mint pt-20 pb-10 lg:pt-[8rem] lg:pb-[5rem]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-8 px-5 lg:mb-[4rem] lg:px-[5.4vw]">

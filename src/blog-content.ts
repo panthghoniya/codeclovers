@@ -18,6 +18,15 @@ export type Post = {
 export const blog = {
   title: ["Before", "you build"],
   text: "Short, practical guides for business owners who are planning a website or an online store.",
+  notes: {
+    title: ["Where to", "start"],
+    items: [
+      { name: "If you have no website yet", text: "Begin with the guide on what to have ready. It explains the content, photos and logins that every project needs, and why one clear goal saves more time than a long list of features. After that, read about Shopify and custom websites to decide which kind of site fits the way you sell." },
+      { name: "If your website is not doing its job", text: "Start with speed. A slow page loses people before they read a word, and the usual cause is heavy images, which are simple to fix. If you run a store, the guide on product pages gives you a list to check against your own best seller." },
+      { name: "If you have just launched", text: "The first weeks after launch are when small problems show up. Our launch guide covers testing your form, telling Google about your site, keeping facts up to date and protecting your logins." },
+      { name: "Who writes these guides", text: "They come from us, the team at Code Clover. We build websites and Shopify stores, and these are the things we explain to clients most often. Each guide takes a few minutes to read and uses plain words. If something is unclear, or you want us to cover a question of your own, send us a message." },
+    ],
+  },
   closing: { title: ["Have a", "question?"], text: "Ask Us About Your Own Website" },
 };
 

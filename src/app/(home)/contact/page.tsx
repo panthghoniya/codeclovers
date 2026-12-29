@@ -3,6 +3,7 @@ import { Sketch, Spark, TapPhone } from "@/components/landing/art";
 import Animations from "@/components/landing/Animations";
 import ContactForm from "@/components/landing/ContactForm";
 import JsonLd from "@/components/landing/JsonLd";
+import Notes from "@/components/landing/Notes";
 import { Footer, Header } from "@/components/landing/shared";
 import { contact } from "@/pages-content";
 import { breadcrumbs, seo } from "@/seo";
@@ -32,6 +33,7 @@ export default function ContactPage() {
           </div>
           <ContactForm />
         </div>
+        <Notes {...contact.notes} className="mb-16 rounded-[2rem] bg-white lg:mb-[4rem] lg:rounded-[3rem] lg:px-[3vw]" />
         <Footer />
       </main>
     </>

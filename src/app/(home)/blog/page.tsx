@@ -4,6 +4,7 @@ import { blog, posts, readingTime } from "@/blog-content";
 import Animations from "@/components/landing/Animations";
 import { serviceScenes } from "@/components/landing/ServiceScenes";
 import JsonLd from "@/components/landing/JsonLd";
+import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import { breadcrumbs, seo } from "@/seo";
 
@@ -64,6 +65,7 @@ export default function BlogPage() {
             })}
           </ul>
         </section>
+        <Notes {...blog.notes} />
         <Closing {...blog.closing} />
       </main>
     </>

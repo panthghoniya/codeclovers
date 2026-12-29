@@ -3,6 +3,7 @@ import Link from "next/link";
 import Animations from "@/components/landing/Animations";
 import BrowserWindow from "@/components/landing/BrowserWindow";
 import JsonLd from "@/components/landing/JsonLd";
+import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import { PillButton } from "@/components/landing/ui";
 import { cases } from "@/pages-content";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { id, name, text, tech, site, next } = find((await params).id);
+  const { id, name, text, tech, notes, site, next } = find((await params).id);
   return (
     <>
       <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"], [name, `/project/${id}`]])]} />
@@ -51,6 +52,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
         </section>
+        <Notes {...notes} className="bg-mint" />
         <Link href={`/project/${next.id}`} className="group block bg-white px-5 py-16 lg:px-[5.4vw] lg:py-[5rem]">
           <span className="text-base font-medium text-ink/65 lg:text-[1.15rem]">Next project</span>
           <span className="display mt-2 block transition-transform duration-500 ease-out group-hover:translate-x-4 max-lg:text-[10.4vw]">{next.name}</span>
