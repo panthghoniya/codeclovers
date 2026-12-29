@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Animations from "@/components/landing/Animations";
 import Faq from "@/components/landing/Faq";
 import Hero from "@/components/landing/Hero";
@@ -5,8 +6,11 @@ import { CalendarIcon, PlaceTask, Sketch, Spark, TapPhone, TaskList } from "@/co
 import { CalendarScreen, LaunchScreen, Phone } from "@/components/landing/phone";
 import { serviceArt } from "@/components/landing/ServiceArt";
 import { Heading, PillButton } from "@/components/landing/ui";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import { content } from "@/content";
+import { albertItalic } from "@/fonts/albert";
+import { organization, seo, site } from "@/seo";
 
 const { cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, closing } = content;
 
@@ -16,9 +20,16 @@ const featureLayout = [
   { icon: <TapPhone />, box: "-8 0 200 206", pos: "lg:top-[74rem] lg:left-[15.5%]" },
 ];
 
+export const metadata: Metadata = seo({
+  title: "Website and Shopify Developers in Gujarat | Code Clover",
+  description: "Code Clover designs and builds fast websites and Shopify stores for growing businesses. Based in Gujarat, India, working with clients worldwide.",
+  path: "/",
+});
+
 export default function Home() {
   return (
     <>
+      <JsonLd items={[organization, { "@type": "WebSite", "@id": `${site}/#website`, name: "Code Clover", url: site, publisher: { "@id": organization["@id"] } }]} />
       <Animations />
 
       <Header />
@@ -37,7 +48,7 @@ export default function Home() {
               <Phone x={12} y={45}><CalendarScreen /></Phone>
             </svg>
             <div data-intro-item className="relative mt-12 lg:absolute lg:top-[26.5rem] lg:left-[61.5%] lg:mt-0 lg:w-[21rem]">
-              <h2 className="text-3xl leading-[1.05] font-medium tracking-tight lg:text-[2.6rem] lg:leading-[1]">{intro.title} <em className="font-light">{intro.titleItalic}</em></h2>
+              <h2 className="text-3xl leading-[1.05] font-medium tracking-tight lg:text-[2.6rem] lg:leading-[1]">{intro.title} <em className={`${albertItalic.className} font-light`}>{intro.titleItalic}</em></h2>
               <p className="mt-3 max-w-[19.5rem] text-base leading-normal font-medium lg:text-[1.15rem]">{intro.text}</p>
             </div>
           </div>

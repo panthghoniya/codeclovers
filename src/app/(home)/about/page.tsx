@@ -3,14 +3,17 @@ import Image from "next/image";
 import { SiteStrip, Statement } from "@/components/landing/AboutMotion";
 import Animations from "@/components/landing/Animations";
 import { Burst } from "@/components/landing/art";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import { Heading, PillButton } from "@/components/landing/ui";
 import { about } from "@/pages-content";
+import { breadcrumbs, seo } from "@/seo";
 
-export const metadata: Metadata = {
-  title: "About | Code Clover",
-  description: "Meet the partners behind Code Clover, a small studio that builds websites and Shopify stores.",
-};
+export const metadata: Metadata = seo({
+  title: "About Us: Meet the Partners | Code Clover",
+  description: "Meet Palak, Panth and Vrajesh, the partners behind Code Clover, a small web studio that builds websites and Shopify stores for growing businesses.",
+  path: "/about",
+});
 
 const panels = ["bg-mint", "bg-white lg:mt-[5rem]", "bg-coral lg:mt-[2.5rem]"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
@@ -18,6 +21,7 @@ const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
 export default function AboutPage() {
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["About", "/about"]])]} />
       <Animations />
       <Header pills />
       <main>

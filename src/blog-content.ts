@@ -8,6 +8,10 @@ export type Post = {
   title: string;
   summary: string;
   scene: number;
+  date: string; // the day it was published
+  seoTitle: string; // shown on Google, up to about 60 characters
+  seoText: string; // shown on Google, up to about 155 characters
+  more: { text: string; link: string; href: string }; // closing line with a link to one of our pages
   sections: { heading: string; text: string[]; list?: string[] }[];
 };
 
@@ -24,6 +28,10 @@ export const posts: Post[] = [
     title: "What to have ready before your website project starts",
     summary: "Most delays come from missing content, not from code. Collect these things first and the build goes much faster.",
     scene: 0,
+    date: "2026-12-29",
+    seoTitle: "Website Project Checklist: What to Prepare | Code Clover",
+    seoText: "A simple checklist for your website project: one clear goal, content, photos, domain access and one person to decide. Avoid delays before you start.",
+    more: { text: "When your list is ready,", link: "send it to us on the contact page", href: "/contact" },
     sections: [
       { heading: "Decide the one job", text: [
         "A website can do many things, but one of them matters most. For an exporter it may be a request for a quote. For a clinic it is a booking. For a store it is a sale.",
@@ -53,6 +61,10 @@ export const posts: Post[] = [
     title: "Shopify or a custom website: which one do you need?",
     summary: "The answer depends on what you sell and how people buy it. Here is a simple way to decide.",
     scene: 1,
+    date: "2026-12-29",
+    seoTitle: "Shopify or Custom Website: How to Choose | Code Clover",
+    seoText: "Should you use Shopify or build a custom website? Compare how people buy from you, the features you need and the running cost, then decide.",
+    more: { text: "We build both. See", link: "our website and Shopify services", href: "/services" },
     sections: [
       { heading: "Start with how people buy", text: [
         "If customers pick a product, pay and wait for delivery, you need a store. If they ask for a price, a sample or a meeting first, you need a website that brings you inquiries.",
@@ -83,6 +95,10 @@ export const posts: Post[] = [
     title: "Why your website feels slow, and what to fix first",
     summary: "You don't need to be technical to find the cause. Start with the images.",
     scene: 3,
+    date: "2026-12-29",
+    seoTitle: "Why Is My Website Slow? What to Fix First | Code Clover",
+    seoText: "Find out why your website feels slow. Test it like a customer, fix heavy images first, remove unused scripts and keep the page still while it loads.",
+    more: { text: "Want someone to do it for you? See", link: "our speed and SEO service", href: "/services" },
     sections: [
       { heading: "Test it like a customer", text: [
         "Open your site on a phone, on mobile data, in a private window. Your own computer has saved parts of the site already, so it always looks faster to you than to a new visitor.",
@@ -104,6 +120,10 @@ export const posts: Post[] = [
     title: "What a good product page needs",
     summary: "A buyer can't touch the product. The page has to answer the questions they would ask in a shop.",
     scene: 2,
+    date: "2026-12-29",
+    seoTitle: "What a Good Product Page Needs | Code Clover",
+    seoText: "What to put on a product page: clear photos, price and options together, useful facts, delivery and return answers, and honest customer reviews.",
+    more: { text: "To see product pages in use, open", link: "the stores in our work", href: "/work" },
     sections: [
       { heading: "Show it properly", text: ["Photos do most of the selling. Show the whole product, a close view of the material, and one picture that makes the size clear, such as the product in a hand or being worn. Use the same background and light across your range."] },
       { heading: "Put the basics together", text: ["Name, price, options and the buy button should be visible together, without hunting. On a phone this takes planning, because the photo wants all the space."] },
@@ -118,6 +138,10 @@ export const posts: Post[] = [
     title: "What to do after your website goes live",
     summary: "Launch day is the start. These small habits keep a site useful, safe and easy to find.",
     scene: 4,
+    date: "2026-12-29",
+    seoTitle: "What to Do After Your Website Goes Live | Code Clover",
+    seoText: "Your website is live. Test your contact form, add it to Google Search Console, keep the facts current, protect your logins and improve it step by step.",
+    more: { text: "Need help after launch? Read", link: "how we work and support clients", href: "/services" },
     sections: [
       { heading: "Test every way to reach you", text: ["On the first day, send yourself a message through the contact form, tap the phone number on a mobile and place a test order if you have a store. Repeat this once a month. A broken form gives no warning. It just goes quiet."] },
       { heading: "Tell Google you exist", text: ["Add your site to Google Search Console, which is free. It shows the searches that lead people to you and warns you about pages with problems. If you serve a local area, set up a Google Business Profile as well."] },

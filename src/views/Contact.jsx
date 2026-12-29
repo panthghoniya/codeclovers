@@ -5,10 +5,10 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import gsap from 'gsap';
 
 // Reusing the same 3D assets used in AboutMeSection
-import silverBlob from '../assets/3d/silver_blob_3d.png';
-import purpleFlower from '../assets/3d/purple_flower_3d.png';
-import blueObject from '../assets/3d/blue_object_3d.png';
-import redHeart from '../assets/3d/red_heart_3d.png';
+import silverBlob from '../assets/3d/silver_blob_3d.webp';
+import purpleFlower from '../assets/3d/purple_flower_3d.webp';
+import blueObject from '../assets/3d/blue_object_3d.webp';
+import redHeart from '../assets/3d/red_heart_3d.webp';
 
 export default function Contact() {
     const containerRef = useRef(null);

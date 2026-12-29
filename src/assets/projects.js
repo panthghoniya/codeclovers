@@ -1,6 +1,6 @@
-import zolonImg from './Zolon.png';
-import spirexImg from './Spirex Infoways.png';
-import shapetImg from './shapet.jpeg';
+import zolonImg from './Zolon.webp';
+import spirexImg from './Spirex Infoways.webp';
+import shapetImg from './shapet.webp';
 
 export const projects = [
     {

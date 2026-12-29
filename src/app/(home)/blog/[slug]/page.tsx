@@ -4,7 +4,9 @@ import { anchor, blog, posts, readingTime } from "@/blog-content";
 import Animations from "@/components/landing/Animations";
 import ArticleNav from "@/components/landing/ArticleNav";
 import { serviceScenes } from "@/components/landing/ServiceScenes";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
+import { breadcrumbs, organization, seo, site } from "@/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,14 +23,20 @@ const find = (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post } = find((await params).slug);
-  return { title: `${post.title} | Code Clover`, description: post.summary, openGraph: { type: "article", title: post.title, description: post.summary } };
+  return seo({ title: post.seoTitle, description: post.seoText, path: `/blog/${post.slug}`, article: { date: post.date } });
 }
 
 export default async function PostPage({ params }: Props) {
   const { post, next } = find((await params).slug);
   const { art, panel } = serviceScenes[post.scene];
+  const path = `/blog/${post.slug}`;
+  const article = {
+    "@type": "BlogPosting", headline: post.title, description: post.seoText, datePublished: post.date, image: `${site}/og.png`,
+    mainEntityOfPage: site + path, author: organization, publisher: organization,
+  };
   return (
     <>
+      <JsonLd items={[article, breadcrumbs([["Home", "/"], ["Blog", "/blog"], [post.title, path]])]} />
       <Animations />
       <Header pills />
       <main>
@@ -37,7 +45,7 @@ export default async function PostPage({ params }: Props) {
             <div>
               <Link href="/blog" className="text-base font-medium underline-offset-4 hover:underline lg:text-[1.15rem]">All guides</Link>
               <h1 className="mt-4 text-[2.7rem] leading-none font-[450] tracking-[-0.03em] text-balance lg:mt-[1.4rem] lg:text-[5rem]">{post.title}</h1>
-              <p className="mt-6 text-base font-medium text-ink/65 lg:mt-[1.8rem] lg:text-[1.15rem]">{post.topic}, {readingTime(post)}</p>
+              <p className="mt-6 text-base font-medium text-ink/65 lg:mt-[1.8rem] lg:text-[1.15rem]">{post.topic}, {readingTime(post)}, <time dateTime={post.date}>{new Date(post.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>
             </div>
             <div className={`mt-10 grid aspect-[5/4] place-items-center rounded-[2rem] p-8 lg:mt-0 lg:rounded-[3rem] lg:p-[3rem] ${panel}`}>
               <svg aria-hidden viewBox="0 0 420 340" className="w-full overflow-visible">{art}</svg>
@@ -63,6 +71,7 @@ export default async function PostPage({ params }: Props) {
                   )}
                 </section>
               ))}
+              <p className="mt-14 text-[1.1rem] leading-[1.6] font-medium lg:mt-[4rem] lg:text-[1.3rem]">{post.more.text} <Link href={post.more.href} className="underline underline-offset-4">{post.more.link}</Link>.</p>
             </div>
           </div>
         </article>

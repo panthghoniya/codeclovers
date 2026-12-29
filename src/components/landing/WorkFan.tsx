@@ -28,7 +28,8 @@ export default function WorkFan() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: reduce)", () => void gsap.set(cards, fanned));
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(cards, { yPercent: 60, opacity: 0, rotation: 0, xPercent: 0 }, { ...fanned, opacity: 1, duration: 1.1, ease: "power3.out", stagger: { each: 0.06, from: "center" } });
+        // No fade here: the picture has to be visible at once for the page to count as loaded.
+        gsap.fromTo(cards, { yPercent: 14, rotation: 0, xPercent: 0 }, { ...fanned, duration: 1.1, ease: "power3.out", stagger: { each: 0.06, from: "center" } });
         // The scroll moves the wrappers, so it never fights the opening animation.
         gsap.to("[data-spread]", {
           xPercent: (i) => side(i) * 30, yPercent: (i) => side(i) ** 2 * -5, rotation: (i) => side(i) * -6, ease: "none",
@@ -44,7 +45,7 @@ export default function WorkFan() {
       {windows.map((p, i) => (
         <div key={p.name} data-spread className="absolute inset-x-0 top-0" style={{ zIndex: 10 - Math.abs(i - middle) }}>
           <div data-window>
-            <BrowserWindow image={p.image} url={p.url} alt="" sizes="(min-width: 64rem) 42vw, 62vw" eager />
+            <BrowserWindow image={p.image} url={p.url} alt="" sizes="(min-width: 64rem) 42vw, 62vw" first={i === middle} />
           </div>
         </div>
       ))}

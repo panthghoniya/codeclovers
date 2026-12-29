@@ -3,11 +3,11 @@
 // We are using the screenshots you just uploaded for Lapatola & Menorita
 // ─────────────────────────────────────────────────────────────────────────────
 
-import THUMB1 from '@/assets/Screenshot 2026-03-21 at 1.15.01 PM.png' // Lapatola
-import THUMB2 from '@/assets/Screenshot 2026-03-21 at 1.15.42 PM.png' // Menorita
-import THUMB3 from '@/assets/mahadev_agro.jpg'                       // Mahadev Agro
-import THUMB4 from '@/assets/Spirex Infoways.png'                   // Spirex
-import THUMB5 from '@/assets/shapet.jpeg'                           // Shapet
+import THUMB1 from '@/assets/Screenshot 2026-03-21 at 1.15.01 PM.webp' // Lapatola
+import THUMB2 from '@/assets/Screenshot 2026-03-21 at 1.15.42 PM.webp' // Menorita
+import THUMB3 from '@/assets/mahadev_agro.webp'                       // Mahadev Agro
+import THUMB4 from '@/assets/Spirex Infoways.webp'                   // Spirex
+import THUMB5 from '@/assets/shapet.webp'                           // Shapet
 
 const galleryPlaneData = [
   {

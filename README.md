@@ -22,3 +22,7 @@ Then open http://localhost:3000.
 - `src/app/(site)/`, `src/views/` and the other folders in `src/`: the older dark design. No page uses it now; `/portfolio` redirects to `/work`.
 
 Font: Albert Sans (SIL Open Font License, see `src/fonts/LICENSE`).
+
+## SEO
+
+`src/seo.ts` holds the site address, titles, social previews and business details. When you move to your own domain, change `site` there. The sitemap and robots file follow it.

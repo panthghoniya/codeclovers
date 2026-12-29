@@ -3,8 +3,8 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-mot
 import SectionTitle from '../components/ui/SectionTitle';
 
 // Local Assets
-import palakImg from '../assets/Palak image.jpeg';
-import panthImg from '../assets/Panth image.jpeg';
+import palakImg from '../assets/Palak image.webp';
+import panthImg from '../assets/Panth image.webp';
 
 // Lucide Icons for Socials
 import { Linkedin, Mail } from 'lucide-react';

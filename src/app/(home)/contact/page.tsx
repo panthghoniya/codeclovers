@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import { Sketch, Spark, TapPhone } from "@/components/landing/art";
 import Animations from "@/components/landing/Animations";
 import ContactForm from "@/components/landing/ContactForm";
+import JsonLd from "@/components/landing/JsonLd";
 import { Footer, Header } from "@/components/landing/shared";
 import { contact } from "@/pages-content";
+import { breadcrumbs, seo } from "@/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Code Clover",
-  description: "Tell Code Clover about your project by WhatsApp or email.",
-};
+export const metadata: Metadata = seo({
+  title: "Contact Us: Start Your Website | Code Clover",
+  description: "Tell Code Clover what you sell and what your site should do. Message us on WhatsApp at +91 84603 42303 or send an email to start your project.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Contact", "/contact"]])]} />
       <Animations />
       <Header pills />
       <main className="flex min-h-svh flex-col bg-leaf px-5 pt-32 lg:px-[2.4vw] lg:pt-[8.5rem]">

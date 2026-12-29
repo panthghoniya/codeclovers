@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import Animations from "@/components/landing/Animations";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import WorkFan from "@/components/landing/WorkFan";
 import WorkGrid from "@/components/landing/WorkGrid";
 import WorkProcess from "@/components/landing/WorkProcess";
 import { work } from "@/work-content";
+import { breadcrumbs, seo } from "@/seo";
 
-export const metadata: Metadata = {
-  title: "Work | Code Clover",
-  description: "Websites and online stores built by Code Clover for stores, exporters, manufacturers and service businesses.",
-};
+export const metadata: Metadata = seo({
+  title: "Our Work: Websites and Online Stores | Code Clover",
+  description: "See ten websites and online stores built by Code Clover for saree and skincare brands, exporters, manufacturers and service businesses.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"]])]} />
       <Animations />
       <Header pills />
       <main>

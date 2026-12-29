@@ -2,16 +2,32 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // The stylesheet is small, so it is sent inside each page instead of as extra files to wait for.
+  experimental: { globalNotFound: true, inlineCss: true },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     // The Work page replaced the older 3D gallery.
-    return [{ source: "/portfolio", destination: "/work", permanent: false }];
+    return [{ source: "/portfolio", destination: "/work", permanent: true }];
   },
   turbopack: {
     root: path.resolve(),
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
-      // Importing an image gives its URL, and a shader gives its source text.
-      "*.{png,jpg,jpeg}": { type: "asset" },
+      // The older pages expect an imported image to be its URL, and a shader to be its source text.
+      "src/assets/{*,3d/*,videos/*}.webp": { type: "asset" },
       "*.glsl": { type: "text" },
     },
   },

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import imgVraj from '../../assets/vraj overseas.jpeg';
-import imgDhruval from '../../assets/Dhruvalexim.jpeg';
-import imgSwastik from '../../assets/Swastik.jpeg';
-import imgBalaji from '../../assets/Balaji wire.png';
+import imgVraj from '../../assets/vraj overseas.webp';
+import imgDhruval from '../../assets/Dhruvalexim.webp';
+import imgSwastik from '../../assets/Swastik.webp';
+import imgBalaji from '../../assets/Balaji wire.webp';
 
 // Project data update
 const PROJECTS = [

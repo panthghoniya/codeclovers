@@ -2,18 +2,22 @@ import type { Metadata } from "next";
 import Animations from "@/components/landing/Animations";
 import Faq from "@/components/landing/Faq";
 import ServiceShowcase from "@/components/landing/ServiceShowcase";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import Stairs from "@/components/landing/Stairs";
 import { services } from "@/pages-content";
+import { breadcrumbs, seo } from "@/seo";
 
-export const metadata: Metadata = {
-  title: "Services | Code Clover",
-  description: "Website development, Shopify stores, front-end, back-end, speed and SEO services from Code Clover.",
-};
+export const metadata: Metadata = seo({
+  title: "Web Design, Shopify and SEO Services | Code Clover",
+  description: "Website development, Shopify stores, front-end, back-end, speed and SEO services. See how Code Clover plans, designs, builds and launches your site.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Services", "/services"]])]} />
       <Animations />
       <Header pills />
       <main>

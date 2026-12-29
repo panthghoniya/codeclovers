@@ -35,10 +35,10 @@ export default function About() {
     return (
         <div ref={containerRef} className="w-full bg-background relative">
             <MotionTrail images={[
-                '/trail-images/1.jpg', '/trail-images/2.jpg', '/trail-images/3.jpg',
-                '/trail-images/4.jpg', '/trail-images/5.jpg', '/trail-images/6.jpg',
-                '/trail-images/7.jpg', '/trail-images/8.jpg', '/trail-images/9.jpg',
-                '/trail-images/10.jpg', '/trail-images/11.jpg', '/trail-images/12.jpg'
+                '/trail-images/1.webp', '/trail-images/2.webp', '/trail-images/3.webp',
+                '/trail-images/4.webp', '/trail-images/5.webp', '/trail-images/6.webp',
+                '/trail-images/7.webp', '/trail-images/8.webp', '/trail-images/9.webp',
+                '/trail-images/10.webp', '/trail-images/11.webp', '/trail-images/12.webp'
             ]} threshold={60} />
 
             <AboutMeSection />

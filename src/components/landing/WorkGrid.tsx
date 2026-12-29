@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { filters, projects, type Filter } from "@/work-content";
+import { cases } from "@/pages-content";
 import BrowserWindow from "./BrowserWindow";
 
 gsap.registerPlugin(useGSAP, Flip, ScrollTrigger);
@@ -76,6 +78,7 @@ export default function WorkGrid() {
       <ul className="relative mt-8 grid gap-x-6 gap-y-10 lg:mt-[2.6rem] lg:grid-cols-12 lg:gap-y-[3.4rem]">
         {projects.map((p) => {
           const position = shown.indexOf(p);
+          const story = cases.find((c) => c.name === p.name);
           return (
             <li key={p.name} data-card className={position < 0 ? "hidden" : span(position, shown.length)}>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block rounded-[2rem] outline-offset-8 lg:rounded-[3rem]">
@@ -96,6 +99,7 @@ export default function WorkGrid() {
                   </span>
                 </div>
               </a>
+              {story && <Link href={`/project/${story.id}`} className="mt-2 inline-block px-2 py-2 text-base font-medium underline underline-offset-4 lg:px-4 lg:text-[1.15rem]">About the {p.name} project</Link>}
             </li>
           );
         })}

@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MonitorSmartphone, Code2, ShoppingCart, Rocket, Workflow, Lightbulb, Zap, Search, TrendingUp, Target } from 'lucide-react';
 
 // Local Assets (Same as the homepage representation)
-import webImg from '../../assets/web development.jpg';
-import shopifyImg from '../../assets/shopify development.jpg';
-import frontendImg from '../../assets/frontend.jpg';
-import seoImg from '../../assets/seo.jpg';
-import backendImg from '../../assets/backend.jpg';
+import webImg from '../../assets/web development.webp';
+import shopifyImg from '../../assets/shopify development.webp';
+import frontendImg from '../../assets/frontend.webp';
+import seoImg from '../../assets/seo.webp';
+import backendImg from '../../assets/backend.webp';
 
 const services = [
     {

@@ -3,17 +3,21 @@ import Link from "next/link";
 import { blog, posts, readingTime } from "@/blog-content";
 import Animations from "@/components/landing/Animations";
 import { serviceScenes } from "@/components/landing/ServiceScenes";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
+import { breadcrumbs, seo } from "@/seo";
 
-export const metadata: Metadata = {
-  title: "Blog | Code Clover",
-  description: "Practical guides from Code Clover on planning, designing and running a website or Shopify store.",
-};
+export const metadata: Metadata = seo({
+  title: "Website and Shopify Guides | Code Clover Blog",
+  description: "Short, practical guides for business owners: how to plan a website, choose Shopify, speed up a slow site and look after it once it is live.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const [first, ...rest] = posts;
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Blog", "/blog"]])]} />
       <Animations />
       <Header pills />
       <main>

@@ -16,7 +16,7 @@ export function Statement({ text }: { text: string }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo("[data-word]", { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: root.current, start: "top 78%", end: "bottom 50%", scrub: 0.4 } });
+        gsap.fromTo("[data-word]", { opacity: 0.58 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: root.current, start: "top 78%", end: "bottom 50%", scrub: 0.4 } });
       });
     },
     { scope: root },

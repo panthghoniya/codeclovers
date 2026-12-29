@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Animations from "@/components/landing/Animations";
 import BrowserWindow from "@/components/landing/BrowserWindow";
+import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import { PillButton } from "@/components/landing/ui";
 import { cases } from "@/pages-content";
+import { breadcrumbs, seo } from "@/seo";
 import { projects, work } from "@/work-content";
 
 type Props = { params: Promise<{ id: string }> };
@@ -22,14 +24,15 @@ const find = (id: string) => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { name, text } = find((await params).id);
-  return { title: `${name} | Code Clover`, description: text };
+  const { id, name, text } = find((await params).id);
+  return seo({ title: `${name} Website Project | Code Clover`, description: text, path: `/project/${id}` });
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { name, text, tech, site, next } = find((await params).id);
+  const { id, name, text, tech, site, next } = find((await params).id);
   return (
     <>
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"], [name, `/project/${id}`]])]} />
       <Animations />
       <Header pills />
       <main>
@@ -37,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
           <Link href="/work" className="text-base font-medium underline-offset-4 hover:underline lg:text-[1.15rem]">All work</Link>
           <h1 className="display mt-4 max-lg:text-[12vw]">{name}</h1>
           <div className="mt-10 grid place-items-center rounded-[2rem] bg-coral px-5 py-12 lg:mt-[3rem] lg:rounded-[3rem] lg:py-[4.5rem]">
-            <div data-fade className="w-full lg:w-[62rem]"><BrowserWindow image={site.image} url={site.url} alt={`${name} website`} sizes="(min-width: 64rem) 70vw, 90vw" eager /></div>
+            <div className="w-full lg:w-[62rem]"><BrowserWindow image={site.image} url={site.url} alt={`${name} website`} sizes="(min-width: 64rem) 70vw, 90vw" first /></div>
           </div>
           <div className="mt-10 lg:mt-[4rem] lg:flex lg:justify-between lg:gap-[5rem]">
             <p className="text-2xl leading-tight font-medium tracking-tight lg:max-w-[46rem] lg:text-[2.4rem]">{text}</p>

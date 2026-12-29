@@ -10,9 +10,9 @@ const { logo, nav, cta, footer } = content;
 export function Header({ pills }: { pills?: boolean }) {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-4 lg:px-[2.4vw] lg:pt-[1.1rem] ${pills ? "" : "before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-24 before:mask-[linear-gradient(black_60%,transparent)] before:backdrop-blur-lg lg:before:hidden"}`}>
-      <Link href="/" aria-label="Code Clover home" className={`flex items-center gap-[0.35em] text-[1.05rem] sm:text-xl leading-[0.85] font-medium tracking-tight lg:text-[1.5rem] ${pills ? "-ml-3 rounded-2xl bg-white py-1 pr-3 pl-2 lg:-ml-3 lg:pr-4 lg:pl-3" : ""}`}>
+      <Link href="/" className={`flex items-center gap-[0.35em] text-[1.05rem] sm:text-xl leading-[0.85] font-medium tracking-tight lg:text-[1.5rem] ${pills ? "-ml-3 rounded-2xl bg-white py-1 pr-3 pl-2 lg:-ml-3 lg:pr-4 lg:pl-3" : ""}`}>
         <LogoMark className="h-[2.1em] w-auto shrink-0" />
-        <span>{logo[0]}<span className="block">{logo[1]}</span></span>
+        <span>{logo[0]} <span className="block">{logo[1]}</span><span className="sr-only"> home</span></span>
       </Link>
       <nav className={`flex items-center ${pills ? "gap-1.5 md:gap-2" : "gap-5 lg:gap-9"}`}>
         <ul className={`hidden gap-7 text-base font-medium md:flex lg:gap-9 ${pills ? "h-12 items-center rounded-full bg-white px-7 lg:h-[3.4rem]" : ""}`}>
@@ -32,9 +32,14 @@ export function Header({ pills }: { pills?: boolean }) {
 
 export function Footer() {
   return (
-    <footer className="mt-auto flex w-full flex-wrap justify-between gap-x-10 gap-y-3 pb-7 text-sm font-medium lg:px-[1.5vw] lg:text-base">
-      <p>{footer.copyright}</p>
-      <div className="flex gap-8 lg:gap-[5rem]">{footer.links.map((l) => <a key={l.label} href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>)}</div>
+    <footer className="mt-auto flex w-full flex-wrap items-center gap-x-10 gap-y-3 pr-20 pb-7 text-left text-sm font-medium lg:pr-[6.5rem] lg:pl-[1.5vw] lg:text-base">
+      <nav aria-label="Footer" className="w-full lg:order-2 lg:mr-auto lg:w-auto">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:gap-x-8">
+          {[{ label: "Home", href: "/" }, ...nav.links].map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1 underline-offset-4 hover:underline">{l.label}</Link></li>)}
+        </ul>
+      </nav>
+      <p className="lg:order-1">{footer.copyright}</p>
+      <ul className="flex gap-6 lg:order-3 lg:gap-8">{footer.links.map((l) => <li key={l.label}><a href={l.href} className="inline-block py-1 underline-offset-4 hover:underline">{l.label}</a></li>)}</ul>
     </footer>
   );
 }

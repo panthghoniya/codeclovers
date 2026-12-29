@@ -4,23 +4,32 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Every scroll animation on the page. Sections opt in with data-* attributes. */
 export default function Animations() {
-  // Smooth scrolling, driven by GSAP's clock so both stay in step.
+  // Smooth scrolling, driven by GSAP's clock so both stay in step. Touch screens already scroll
+  // smoothly, so only devices with a mouse download it.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ anchors: true });
-    const tick = (time: number) => lenis.raf(time * 1000);
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").matches) return;
+    let stop = () => {};
+    let left = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (left) return;
+      const lenis = new Lenis({ anchors: true, stopInertiaOnNavigate: true });
+      const tick = (time: number) => lenis.raf(time * 1000);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      stop = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
+    });
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      left = true;
+      stop();
     };
   }, []);
 

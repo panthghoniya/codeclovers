@@ -3,10 +3,10 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import gsap from 'gsap';
 
 // Assets
-import silverBlob from '../assets/3d/silver_blob_3d.png';
-import purpleFlower from '../assets/3d/purple_flower_3d.png';
-import blueObject from '../assets/3d/blue_object_3d.png';
-import redHeart from '../assets/3d/red_heart_3d.png';
+import silverBlob from '../assets/3d/silver_blob_3d.webp';
+import purpleFlower from '../assets/3d/purple_flower_3d.webp';
+import blueObject from '../assets/3d/blue_object_3d.webp';
+import redHeart from '../assets/3d/red_heart_3d.webp';
 
 export default function AboutMeSection() {
     const containerRef = useRef(null);
