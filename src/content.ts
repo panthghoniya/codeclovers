@@ -5,7 +5,7 @@ const whatsapp = "https://wa.me/918460342303?text=" + encodeURIComponent("Hi Cod
 export const content = {
   logo: ["Code", "Clover"],
   nav: { links: [
-      { label: "Work", href: "/portfolio" },
+      { label: "Work", href: "/work" },
       { label: "Services", href: "/services" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },

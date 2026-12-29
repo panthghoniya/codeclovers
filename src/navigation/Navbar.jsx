@@ -52,7 +52,7 @@ const LinkedInIcon = () => (
 function FullScreenMenu({ isOpen, onClose }) {
     const navLinks = [
         { label: '01', title: 'Home', path: '/' },
-        { label: '02', title: 'Work', path: '/portfolio' },
+        { label: '02', title: 'Work', path: '/work' },
         { label: '03', title: 'Services', path: '/services' },
         { label: '04', title: 'About', path: '/about' },
         { label: '05', title: 'Contact', path: '/contact' },

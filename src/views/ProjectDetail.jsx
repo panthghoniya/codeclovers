@@ -60,7 +60,7 @@ export default function ProjectDetail({ id }) {
             <div className="fixed top-32 left-6 md:left-12 z-50">
                 <MagneticButton
                     className="!bg-transparent !p-0"
-                    onClick={() => router.push('/portfolio')}
+                    onClick={() => router.push('/work')}
                 >
                     <div className="flex items-center gap-2 text-white/50 hover:text-white transition-colors group px-4 py-2">
                         <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-all">
@@ -142,7 +142,7 @@ export default function ProjectDetail({ id }) {
 
             {/* Footer-like spacer */}
             <div className="h-64 flex items-center justify-center border-t border-white/5">
-                <Link href="/portfolio" className="text-white/30 hover:text-accent transition-colors uppercase tracking-[0.5em] text-xs font-bold">
+                <Link href="/work" className="text-white/30 hover:text-accent transition-colors uppercase tracking-[0.5em] text-xs font-bold">
                     View Other Projects
                 </Link>
             </div>

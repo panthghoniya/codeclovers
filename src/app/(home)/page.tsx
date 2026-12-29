@@ -1,14 +1,14 @@
-import Link from "next/link";
 import Animations from "@/components/landing/Animations";
 import Faq from "@/components/landing/Faq";
 import Hero from "@/components/landing/Hero";
-import { Burst, CalendarIcon, PlaceTask, Sketch, Spark, TapPhone, TaskList } from "@/components/landing/art";
+import { CalendarIcon, PlaceTask, Sketch, Spark, TapPhone, TaskList } from "@/components/landing/art";
 import { CalendarScreen, LaunchScreen, Phone } from "@/components/landing/phone";
 import { serviceArt } from "@/components/landing/ServiceArt";
 import { Heading, PillButton } from "@/components/landing/ui";
+import { Closing, Header } from "@/components/landing/shared";
 import { content } from "@/content";
 
-const { logo, nav, cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, closing, footer } = content;
+const { cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, closing } = content;
 
 const featureLayout = [
   { icon: <TaskList />, box: "0 0 130 100", pos: "lg:top-[42.5rem] lg:left-[12.8%]" },
@@ -21,23 +21,7 @@ export default function Home() {
     <>
       <Animations />
 
-      <header className="fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-4 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-24 before:mask-[linear-gradient(black_60%,transparent)] before:backdrop-blur-lg lg:px-[2.4vw] lg:before:hidden lg:pt-[1.1rem]">
-        <a href="#top" aria-label="Code Clover, back to top" className="pt-1 text-xl leading-[0.85] font-medium tracking-tight lg:text-[1.5rem]">
-          {logo[0]}<span className="block pl-[1.15em]">{logo[1]}</span>
-        </a>
-        <nav className="flex items-center gap-5 lg:gap-9">
-          <ul className="hidden gap-7 text-base font-medium md:flex lg:gap-9">
-            {nav.links.map((l) => <li key={l.href}><Link href={l.href} className="underline-offset-4 hover:underline">{l.label}</Link></li>)}
-          </ul>
-          <details className="group relative text-base font-medium md:hidden">
-            <summary className="cursor-pointer list-none py-3 [&::-webkit-details-marker]:hidden">Menu</summary>
-            <ul className="absolute top-full right-0 mt-2 w-44 rounded-3xl bg-white p-3 shadow-xl">
-              {nav.links.map((l) => <li key={l.href}><Link href={l.href} className="block rounded-2xl px-4 py-3 active:bg-paper">{l.label}</Link></li>)}
-            </ul>
-          </details>
-          <PillButton {...nav.button} small />
-        </nav>
-      </header>
+      <Header />
 
       <main id="top">
         <Hero />
@@ -135,16 +119,7 @@ export default function Home() {
         {/* FAQ stays pinned while the closing panel slides over it */}
         <div className="relative">
           <Faq />
-          <section className="relative flex min-h-svh flex-col items-center bg-leaf px-5 pt-24 text-center lg:pt-[7rem]">
-            <svg aria-hidden viewBox="0 0 300 236" className="w-60 overflow-visible lg:w-[17rem]"><Burst /></svg>
-            <Heading lines={closing.title} className="mt-8 max-lg:text-[9.3vw] lg:mt-[2.4rem]" />
-            <p className="mt-6 text-lg font-medium lg:mt-[2.4rem] lg:text-[1.45rem]">{closing.text}</p>
-            <div className="mt-8 mb-16 lg:mt-[3.2rem]"><PillButton {...cta} /></div>
-            <footer className="mt-auto flex w-full flex-wrap justify-between gap-x-10 gap-y-3 pb-7 text-sm font-medium lg:px-[1.5vw] lg:text-base">
-              <p>{footer.copyright}</p>
-              <div className="flex gap-8 lg:gap-[5rem]">{footer.links.map((l) => <a key={l.label} href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>)}</div>
-            </footer>
-          </section>
+          <Closing {...closing} />
         </div>
       </main>
     </>

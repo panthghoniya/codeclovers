@@ -41,15 +41,18 @@ export default function Animations() {
         gsap.from(el, { y: 60, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } });
       });
 
-      // Intro: phone and text rise in, then the two curves draw themselves.
-      gsap.from("[data-intro-item]", {
-        y: 120, opacity: 0.1, ease: "none", stagger: 0.1,
-        scrollTrigger: { trigger: "[data-intro]", start: "top 75%", end: "top 10%", scrub: 0.6 },
-      });
-      gsap.fromTo("[data-curve]", { strokeDashoffset: 1 }, {
-        strokeDashoffset: 0, ease: "none", stagger: 0.08,
-        scrollTrigger: { trigger: "[data-intro]", start: "top 60%", end: "bottom bottom", scrub: 0.6 },
-      });
+      if (document.querySelector("[data-intro]")) {
+        // Intro: phone and text rise in, then the two curves draw themselves.
+        gsap.from("[data-intro-item]", {
+          y: 120, opacity: 0.1, ease: "none", stagger: 0.1,
+          scrollTrigger: { trigger: "[data-intro]", start: "top 75%", end: "top 10%", scrub: 0.6 },
+        });
+        gsap.fromTo("[data-curve]", { strokeDashoffset: 1 }, {
+          // GSAP rounds this to whole pixels by default, which would make the line jump in.
+          strokeDashoffset: 0, autoRound: false, ease: "none", stagger: 0.08,
+          scrollTrigger: { trigger: "[data-intro]", start: "top 60%", end: "bottom bottom", scrub: 0.6 },
+        });
+      }
 
       // Cards: the one underneath shrinks and fades while the next slides over it.
       const layers = gsap.utils.toArray<HTMLElement>("[data-layer]");
@@ -62,6 +65,9 @@ export default function Animations() {
     });
 
     mm.add("(prefers-reduced-motion: no-preference) and (min-width: 64rem)", () => {
+      const track = document.querySelector<HTMLElement>("[data-track]");
+      if (!track) return; // home page only
+
       // Features: the heading fades as the phone climbs over it.
       gsap.to("[data-features-title]", {
         opacity: 0, ease: "none",
@@ -69,7 +75,6 @@ export default function Animations() {
       });
 
       // Reviews: cards arrive from the right, then slide left while the section is pinned.
-      const track = document.querySelector<HTMLElement>("[data-track]")!;
       gsap.from(track.children, {
         x: "18rem", opacity: 0, stagger: 0.12, duration: 1, ease: "power3.out",
         scrollTrigger: { trigger: "[data-reviews]", start: "top 45%" },

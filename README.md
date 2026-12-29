@@ -7,12 +7,13 @@ Next.js, Tailwind CSS and GSAP.
 
 Then open http://localhost:3000.
 
-**Home page**
+**Home and Work pages**
 - `src/content.ts`: wording and links. The three reviews are placeholders; replace them before going live.
-- `src/app/(home)/`: the page, its layout and its styles.
-- `src/components/landing/`: sections, drawings and `Animations.tsx` (all scroll animations).
+- `src/work-content.ts`: projects, links and text on the Work page. Screenshots are in `src/assets/work/`.
+- `src/app/(home)/`: both pages, layout and styles.
+- `src/components/landing/`: sections, drawings and `Animations.tsx` (home page scroll animations).
 
-**About, Services, Portfolio, Contact, Project pages**
+**About, Services, Contact, Project pages, and the older 3D Portfolio page (`/portfolio`, not in the menu)**
 - `src/app/(site)/`: routes and styles.
 - `src/views/`: the page contents.
 - `src/layout/SiteShell.jsx`: shared menu, footer and cursor.
