@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-albert);
+  --color-paper: #e9e9e9;
+  --color-ink: #0b0b0b;
+  --color-leaf: #94e88c;
+  --color-mint: #b9fdb1;
+  --color-coral: #fda488;
+}
+
+/* On desktop every size is in rem, and 1rem tracks the window, so the layout
+   keeps the same proportions as the 1440x808 design at any screen size. */
+@media (min-width: 64rem) {
+  html {
+    font-size: clamp(11px, min(1.1111vw, 1.98vh), 26px);
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@utility display {
+  font-size: clamp(2.6rem, 12.4vw, 6rem);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+  text-transform: uppercase;
+  @media (min-width: 64rem) {
+    font-size: 6.5rem;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
