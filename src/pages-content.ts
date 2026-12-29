@@ -2,6 +2,7 @@
 import type { StaticImageData } from "next/image";
 import codeclover from "@/assets/team/codeclover.webp";
 import panth from "@/assets/team/panth.webp";
+import vrajesh from "@/assets/team/vrajesh.webp";
 import { content } from "@/content";
 
 export const services = {
@@ -48,7 +49,7 @@ export const about = {
       name: "Panth", role: "Developer", photo: panth,
       links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/panth-ghoniya-920757397/" }, { label: "Email", href: "mailto:ghoniyapanth5@gmail.com" }],
     },
-    { name: "Vrajesh Khumarkhaniya", role: "Partner", links: [] },
+    { name: "Vrajesh Khumarkhaniya", role: "Partner", photo: vrajesh, links: [] },
   ] as Partner[],
   sitesTitle: ["See what", "we built"],
   sitesButton: { label: "All Work", href: "/work" },
