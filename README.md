@@ -7,17 +7,14 @@ Next.js, Tailwind CSS and GSAP.
 
 Then open http://localhost:3000.
 
-**Home and Work pages**
-- `src/content.ts`: wording and links. The three reviews are placeholders; replace them before going live.
-- `src/work-content.ts`: projects, links and text on the Work page. Screenshots are in `src/assets/work/`.
-- `src/app/(home)/`: both pages, layout and styles.
-- `src/components/landing/`: sections, drawings and `Animations.tsx` (home page scroll animations).
+**Text, links and photos**
+- `src/content.ts`: home page, menu and footer. The three reviews are placeholders; replace them with real ones.
+- `src/work-content.ts`: projects on the Work page. Screenshots are in `src/assets/work/`.
+- `src/pages-content.ts`: Services, About (partners), Contact and project pages. Partner photos are in `src/assets/team/`.
 
-**About, Services, Contact, Project pages, and the older 3D Portfolio page (`/portfolio`, not in the menu)**
-- `src/app/(site)/`: routes and styles.
-- `src/views/`: the page contents.
-- `src/layout/SiteShell.jsx`: shared menu, footer and cursor.
+**Code**
+- `src/app/(home)/`: every page, the layout and the styles.
+- `src/components/landing/`: sections, drawings and GSAP animations.
+- `src/app/(site)/`, `src/views/` and the other folders in `src/`: the older dark design. No page uses it now; `/portfolio` redirects to `/work`.
 
-The two groups have separate styles, so moving between them loads a full page.
-
-Home page font: Albert Sans (SIL Open Font License, see `src/fonts/LICENSE`).
+Font: Albert Sans (SIL Open Font License, see `src/fonts/LICENSE`).

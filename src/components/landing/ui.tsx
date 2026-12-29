@@ -1,9 +1,10 @@
 export function PillButton({ label, href, small }: { label: string; href: string; small?: boolean }) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className={`group inline-flex items-center justify-between rounded-full bg-white font-medium whitespace-nowrap transition-colors duration-300 hover:bg-ink hover:text-white ${
         small ? "h-12 gap-5 px-6 text-sm lg:h-[3.4rem] lg:gap-7 lg:pr-7 lg:text-base" : "h-14 gap-6 px-7 text-base lg:h-16 lg:gap-7 lg:pr-9 lg:text-[1.15rem]"
       }`}

@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import Animations from "@/components/landing/Animations";
+import Faq from "@/components/landing/Faq";
+import ServiceShowcase from "@/components/landing/ServiceShowcase";
+import { Closing, Header } from "@/components/landing/shared";
+import Stairs from "@/components/landing/Stairs";
+import { services } from "@/pages-content";
+
+export const metadata: Metadata = {
+  title: "Services | Code Clover",
+  description: "Website development, Shopify stores, front-end, back-end, speed and SEO services from Code Clover.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <Animations />
+      <Header pills />
+      <main>
+        <section className="px-5 pt-32 pb-12 lg:flex lg:items-end lg:justify-between lg:px-[5.4vw] lg:pt-[9.5rem] lg:pb-[2rem]">
+          <h1 className="display">{services.title.map((l) => <span key={l} className="block">{l} </span>)}</h1>
+          <p className="mt-6 max-w-[25rem] text-base leading-normal font-medium lg:mt-0 lg:mb-3 lg:text-[1.25rem]">{services.text}</p>
+        </section>
+        <ServiceShowcase />
+        <Stairs />
+        <div className="relative">
+          <Faq items={services.faqs} />
+          <Closing {...services.closing} />
+        </div>
+      </main>
+    </>
+  );
+}

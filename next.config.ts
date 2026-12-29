@@ -2,6 +2,10 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // The Work page replaced the older 3D gallery.
+    return [{ source: "/portfolio", destination: "/work", permanent: false }];
+  },
   turbopack: {
     root: path.resolve(),
     rules: {

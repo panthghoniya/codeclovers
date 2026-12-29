@@ -1,4 +1,4 @@
-// Pieces used by both the home page and the Work page.
+// Header, footer and closing panel, shared by every page.
 import Link from "next/link";
 import { content } from "@/content";
 import { Burst } from "./art";
@@ -29,6 +29,15 @@ export function Header({ pills }: { pills?: boolean }) {
   );
 }
 
+export function Footer() {
+  return (
+    <footer className="mt-auto flex w-full flex-wrap justify-between gap-x-10 gap-y-3 pb-7 text-sm font-medium lg:px-[1.5vw] lg:text-base">
+      <p>{footer.copyright}</p>
+      <div className="flex gap-8 lg:gap-[5rem]">{footer.links.map((l) => <a key={l.label} href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>)}</div>
+    </footer>
+  );
+}
+
 /** Last green panel, with the footer. */
 export function Closing({ title, text }: { title: string[]; text: string }) {
   return (
@@ -37,10 +46,7 @@ export function Closing({ title, text }: { title: string[]; text: string }) {
       <Heading lines={title} className="mt-8 max-lg:text-[9.3vw] lg:mt-[2.4rem]" />
       <p className="mt-6 text-lg font-medium lg:mt-[2.4rem] lg:text-[1.45rem]">{text}</p>
       <div className="mt-8 mb-16 lg:mt-[3.2rem]"><PillButton {...cta} /></div>
-      <footer className="mt-auto flex w-full flex-wrap justify-between gap-x-10 gap-y-3 pb-7 text-sm font-medium lg:px-[1.5vw] lg:text-base">
-        <p>{footer.copyright}</p>
-        <div className="flex gap-8 lg:gap-[5rem]">{footer.links.map((l) => <a key={l.label} href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>)}</div>
-      </footer>
+      <Footer />
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { content } from "@/content";
 import { Heading } from "./ui";
 
-export default function Faq() {
+export default function Faq({ items = content.faqs }: { items?: { q: string; a: string }[] }) {
   const [open, setOpen] = useState(0);
   const section = useRef<HTMLElement>(null);
 
@@ -25,7 +25,7 @@ export default function Faq() {
     <section ref={section} className="sticky min-h-svh px-5 pt-24 pb-16 lg:flex lg:px-[5.4vw] lg:pt-[7.5rem]">
       <Heading lines={[content.faqTitle]} className="mb-10 lg:w-[34%] lg:shrink-0" />
       <div className="flex-1 border-t border-black/15">
-        {content.faqs.map(({ q, a }, i) => {
+        {items.map(({ q, a }, i) => {
           const isOpen = open === i;
           return (
             <div key={q} className="border-b border-black/15">
