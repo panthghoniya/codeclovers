@@ -1,7 +1,7 @@
-// Everything search engines and link previews need. Change "site" when you move to your own domain.
+// Everything search engines and link previews need. "site" is the main address of the website.
 import type { Metadata } from "next";
 
-export const site = "https://codeclovers.vercel.app";
+export const site = "https://www.codeclovers.in";
 
 /**
  * Google Search Console code. Paste only the "content" value of the HTML tag Google gives you,

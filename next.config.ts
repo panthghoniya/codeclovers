@@ -19,8 +19,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    // The Work page replaced the older 3D gallery.
-    return [{ source: "/portfolio", destination: "/work", permanent: true }];
+    return [
+      // Visitors and search engines on the old address go to the same page on our own domain.
+      { source: "/:path*", has: [{ type: "host", value: "codeclovers.vercel.app" }], destination: "https://www.codeclovers.in/:path*", permanent: true },
+      // The Work page replaced the older 3D gallery.
+      { source: "/portfolio", destination: "/work", permanent: true },
+    ];
   },
   turbopack: {
     root: path.resolve(),
