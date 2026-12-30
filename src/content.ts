@@ -43,11 +43,16 @@ export const content = {
   ],
 
   reviewsTitle: ["What", "people say"],
-  // PLACEHOLDERS: replace with real reviews from real clients before going live.
-  reviews: [
-    { name: "Client name", text: "Your first client review goes here. Two or three lines work best." },
-    { name: "Client name", text: "Your second client review goes here. This card is wider, so use your longest one: what you built for them, and what changed for their business." },
-    { name: "Client name", text: "Your third client review goes here. Two or three lines work best." },
+  // Only real words from real clients, used with their permission. Add them like this:
+  // { name: "Person, Company", text: "What they wrote to you." },
+  // While the list is empty, the section shows "clientCards" below instead.
+  reviews: [] as { name: string; text: string; href?: undefined }[],
+
+  clientsTitle: ["Clients", "we build for"],
+  clientCards: [
+    { name: "Zolon Hardware", text: "Aluminium railing maker in Rajkot. The site leads with the product range, then shows how the railings are made and checked.", href: "/project/1" },
+    { name: "Shapet Induction", text: "Maker of induction melting and casting machines, with buyers in many countries. The first screen puts trust first: what the company does, its years of experience and its own building.", href: "/project/3" },
+    { name: "Spirex Infoways", text: "IT services company. One clear message at the top, a short menu and two ways forward for the visitor.", href: "/project/2" },
   ],
 
   faqTitle: "FAQ",

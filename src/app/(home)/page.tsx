@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Animations from "@/components/landing/Animations";
 import Faq from "@/components/landing/Faq";
 import Hero from "@/components/landing/Hero";
@@ -12,7 +13,7 @@ import { content } from "@/content";
 import { albertItalic } from "@/fonts/albert";
 import { organization, seo, site } from "@/seo";
 
-const { cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, closing } = content;
+const { cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, clientsTitle, clientCards, closing } = content;
 
 const featureLayout = [
   { icon: <TaskList />, box: "0 0 130 100", pos: "lg:top-[42.5rem] lg:left-[12.8%]" },
@@ -105,21 +106,23 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* Reviews: pinned, cards slide sideways with the scroll */}
+        {/* Reviews, or client projects until there are reviews: pinned, cards slide sideways with the scroll */}
         <section data-reviews className="relative py-16 lg:mt-[8rem] lg:h-[190vh] lg:py-0">
           <div className="lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden lg:pt-[6rem]">
             <Heading
-              lines={reviewsTitle}
+              lines={reviews.length ? reviewsTitle : clientsTitle}
               className="px-5 lg:px-[5.4vw]"
               after={<svg aria-hidden viewBox="0 0 72 72" className="ml-[0.060em] inline-block size-[0.740em] align-[-0.020em]"><circle cx="36" cy="36" r="36" fill="#94e88c" /><path d="M20 42Q36 60 52 42" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" /></svg>}
             />
-            <ul data-track tabIndex={0} aria-label="Client reviews" className="no-scrollbar mt-10 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 lg:mt-[4.8rem] lg:w-max lg:snap-none lg:gap-[1.4rem] lg:overflow-visible lg:px-[5.4vw]">
-              {reviews.map((r, i) => (
-                <li key={i} className={`flex min-h-80 w-[80vw] shrink-0 snap-start flex-col justify-between rounded-[2.2rem] bg-white p-7 lg:min-h-[24.3rem] lg:rounded-[3.3rem] lg:p-[2.8rem] ${i === 1 ? "sm:w-[34rem] lg:w-[36.4rem]" : "sm:w-[24rem] lg:w-[27rem]"}`}>
+            <ul data-track tabIndex={0} aria-label={reviews.length ? "Client reviews" : "Client projects"} className="no-scrollbar mt-10 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 lg:mt-[4.8rem] lg:w-max lg:snap-none lg:gap-[1.4rem] lg:overflow-visible lg:px-[5.4vw]">
+              {(reviews.length ? reviews : clientCards).map((r, i) => (
+                <li key={r.name} className={`flex min-h-80 w-[80vw] shrink-0 snap-start flex-col justify-between rounded-[2.2rem] bg-white p-7 lg:min-h-[24.3rem] lg:rounded-[3.3rem] lg:p-[2.8rem] ${i === 1 ? "sm:w-[34rem] lg:w-[36.4rem]" : "sm:w-[24rem] lg:w-[27rem]"}`}>
                   <span aria-hidden className="grid size-16 place-items-center rounded-full bg-paper text-xl font-medium lg:size-[5rem]">{r.name[0]}</span>
                   <div className="mt-10">
-                    <blockquote className="text-lg leading-[1.250] font-medium lg:text-[1.4rem]">“{r.text}”</blockquote>
-                    <p className="mt-5 flex items-center justify-end gap-2.5 text-base font-medium lg:text-[1.2rem]"><span className="size-2.5 rounded-full bg-leaf" />{r.name}</p>
+                    {r.href
+                      ? <p className="text-lg leading-[1.250] font-medium lg:text-[1.4rem]">{r.text}</p>
+                      : <blockquote className="text-lg leading-[1.250] font-medium lg:text-[1.4rem]">“{r.text}”</blockquote>}
+                    <p className="mt-5 flex items-center justify-end gap-2.5 text-base font-medium lg:text-[1.2rem]"><span className="size-2.5 rounded-full bg-leaf" />{r.href ? <Link href={r.href} className="underline-offset-4 hover:underline">{r.name}</Link> : r.name}</p>
                   </div>
                 </li>
               ))}
