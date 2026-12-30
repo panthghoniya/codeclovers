@@ -47,15 +47,16 @@ body {
   display: none;
 }
 
-/* Opening animation (Intro.tsx). It only exists while <html> has data-opening, which is
-   "wait": </> is drawn, "light": the drawn clover, "3d": opening3d.ts, "open": the window onto the page. */
+/* Opening animation (Intro.tsx). It only exists while <html> has data-opening, which is "wait": </> is
+   drawn, "light": the drawn clover grows, "open": the waves open, "3d": opening3d.ts does it all,
+   "fade": there was no code or no WebGL. */
 .opening {
   display: none;
-  --size: 1.25;
+  --size: 1.3;
 }
 @media (min-width: 64rem) {
   .opening {
-    --size: 1.7;
+    --size: 1.9;
   }
 }
 [data-opening] .opening {
@@ -65,33 +66,33 @@ body {
   z-index: 100;
   overflow: hidden;
   pointer-events: none;
+  background: var(--color-ink);
 }
-.opening-art,
-.opening-canvas {
+:is([data-opening="open"], [data-opening="3d"]) .opening {
+  background: none; /* the waves draw it from here on */
+}
+[data-opening="fade"] .opening {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.opening-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.opening-canvas,
-.opening-leaf,
-.opening-spark,
-.opening-window,
-.opening-name,
-[data-opening="open"] .opening-ink,
-[data-opening="open"] .opening-clover {
   visibility: hidden;
 }
-[data-opening="light"] :is(.opening-leaf, .opening-spark) {
-  visibility: inherit; /* so that they go when the clover is hidden */
-}
-[data-opening="light"] :is(.opening-window, .opening-name),
-[data-opening="3d"] :is(.opening-canvas, .opening-name),
-[data-opening="open"] .opening-window {
+[data-opening="open"] .opening-layer:not(.opening-3d),
+[data-opening="3d"] .opening-layer {
   visibility: visible;
 }
 .opening-clover {
-  transform: translate(50vw, calc(50vh - 1.5rem)) scale(var(--size));
+  position: absolute;
+  width: calc(240px * var(--size));
+  height: calc(240px * var(--size));
+  left: calc(50% - 120px * var(--size));
+  top: calc(50% - 120px * var(--size) - 28px);
+  will-change: transform;
 }
 [data-opening="3d"] .opening-clover {
   animation: opening-fade 0.12s forwards;
@@ -109,18 +110,23 @@ body {
   stroke-dasharray: 1 2;
   animation: opening-draw 0.35s 0.08s ease-out both;
 }
+.opening-leaf,
+.opening-spark,
+.opening-name {
+  visibility: hidden;
+}
 .opening-spark {
   transform-box: fill-box;
   transform-origin: center;
 }
 .opening-name {
   position: absolute;
-  top: calc(50% + 118px * var(--size));
+  top: calc(50% + 100px * var(--size));
   left: 0;
   width: 100%;
   overflow: hidden;
   text-align: center;
-  font-size: calc(2rem * var(--size));
+  font-size: calc(1.9rem * var(--size));
   line-height: 1.25;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -129,49 +135,35 @@ body {
 .opening-name span {
   display: inline-block;
 }
+[data-opening="3d"] .opening-name {
+  visibility: visible;
+}
 
-[data-opening="light"] {
-  .opening-ink {
-    animation: opening-hide 0s 1.36s both;
-  }
-  .opening-clover {
-    animation: opening-fill 0.55s 0.85s cubic-bezier(0.7, -0.15, 0.9, 0.6) both, opening-hide 0s 1.4s forwards;
-  }
-  .opening-leaf {
-    animation: opening-grow 0.55s calc(var(--i) * 0.08s) cubic-bezier(0.3, 1.7, 0.5, 1) both;
+:is([data-opening="light"], [data-opening="open"], [data-opening="fade"]) {
+  .opening-leaf,
+  .opening-spark,
+  .opening-name {
+    visibility: visible;
   }
   .opening-code {
     stroke: #0b0b0b;
     transition: stroke 0.3s 0.1s;
-    animation: opening-fade 0.15s 0.98s forwards;
   }
   .opening-stem {
     stroke: #94e88c;
     transition: stroke 0.3s 0.1s;
   }
-  .opening-spark {
-    animation: opening-spark 0.55s 0.42s ease-out both;
+  .opening-leaf {
+    animation: opening-grow 0.55s calc(var(--i) * 0.08s) cubic-bezier(0.3, 1.7, 0.5, 1) both;
   }
-  .opening-name {
-    animation: opening-fade 0.15s 0.92s forwards;
+  .opening-spark {
+    animation: opening-spark 0.5s 0.4s ease-out both;
   }
   .opening-name span {
     animation: opening-rise 0.45s calc(0.2s + var(--i) * 0.025s) cubic-bezier(0.2, 0.9, 0.3, 1) both;
   }
-  .opening-window {
-    animation: opening-show 0s 1.36s both, opening-open 0.6s 1.36s cubic-bezier(0.7, 0, 0.75, 0.5) both;
-  }
-}
-[data-opening="open"] .opening-window {
-  animation: opening-open 0.7s cubic-bezier(0.7, 0, 0.75, 0.5) both;
 }
 
-@keyframes opening-hide {
-  to { visibility: hidden; }
-}
-@keyframes opening-show {
-  from { visibility: hidden; }
-}
 @keyframes opening-fade {
   to { opacity: 0; }
 }
@@ -189,17 +181,10 @@ body {
   to { stroke-dashoffset: 0; }
 }
 @keyframes opening-spark {
-  0% { transform: translateY(24px) scaleY(0); opacity: 1; }
-  50% { transform: translateY(0) scaleY(1); opacity: 1; }
-  100% { transform: translateY(-16px) scaleY(0); opacity: 1; }
+  0% { transform: translateY(24px) scaleY(0); }
+  50% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(-16px) scaleY(0); }
 }
 @keyframes opening-rise {
   from { transform: translateY(110%); }
-}
-@keyframes opening-fill {
-  to { transform: translate(50vw, 50vh) scale(75) rotate(90deg); }
-}
-@keyframes opening-open {
-  from { transform: translate(50vw, 50vh) scale(0.05) rotate(-90deg); }
-  to { transform: translate(50vw, 50vh) scale(60) rotate(0deg); }
 }
