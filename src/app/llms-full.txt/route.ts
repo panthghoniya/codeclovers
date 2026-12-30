@@ -26,7 +26,7 @@ export function GET() {
   const text = [
     `# Code Clover\n\n> ${organization.description} Based in Gujarat, India.`,
     `Website: ${site}\nEmail: ${contact.email}\nSales: ${contact.inboxes[1].email}\nPhone and WhatsApp: ${contact.phone}`,
-    `# About\n\n${about.text}\n\n${about.statement}\n\nPartners:\n${list(about.partners.map((p) => `${p.name}, ${p.role}`))}\n\n${notes(about.notes.items)}`,
+    `# About\n\n${about.text}\n\n${about.statement}\n\nPartners:\n${list(about.partners.map((p) => `${p.name}, ${p.role}, ${p.email}`))}\n\n${notes(about.notes.items)}`,
     `# Services\n\n${services.text}\n\n${list(services.list.map((s) => `${s.name}: ${s.text}`))}\n\n## How we work\n\n${list(services.steps.map((s) => `${s.name}: ${s.text}`))}\n\n## Common questions\n\n${questions(services.faqs)}`,
     ...servicePages.map((s) => [`## ${s.title}`, `Address: ${site}/services/${s.slug}`, s.answer, list(s.includes.map((i) => `${i.name}: ${i.text}`)), s.tableText, table(s.table), notes(s.points.items), questions(s.faqs)].join("\n\n").replaceAll("](/", `](${site}/`)),
     `# Work\n\n${list(projects.map((p) => `[${p.name}](${p.url}): ${p.text}`))}`,

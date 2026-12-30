@@ -32,7 +32,7 @@ export const services = {
   closing: { title: ["Tell us what", "you need"], text: "We Will Suggest The Right Place To Start" },
 };
 
-type Partner = { name: string; role: string; photo?: StaticImageData; links: { label: string; href: string }[] };
+type Partner = { name: string; role: string; email: string; photo?: StaticImageData; links: { label: string; href: string }[] };
 
 export const about = {
   title: ["Clean code", "Smart design", "Real results"],
@@ -43,14 +43,14 @@ export const about = {
   // To add a photo: put it in src/assets/team, import it above, and add "photo" to the partner.
   partners: [
     {
-      name: "Palak", role: "Developer", photo: codeclover,
-      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/palak-dhalani-b58203345/" }, { label: "Email", href: "mailto:palak@codeclovers.in" }],
+      name: "Palak", role: "Developer", email: "palak@codeclovers.in", photo: codeclover,
+      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/palak-dhalani-b58203345/" }],
     },
     {
-      name: "Panth", role: "Developer", photo: panth,
-      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/panth-ghoniya-920757397/" }, { label: "Email", href: "mailto:panth@codeclovers.in" }],
+      name: "Panth", role: "Developer", email: "panth@codeclovers.in", photo: panth,
+      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/panth-ghoniya-920757397/" }],
     },
-    { name: "Vrajesh Khumarkhaniya", role: "Partner", photo: vrajesh, links: [{ label: "Email", href: "mailto:vrajesh@codeclovers.in" }] },
+    { name: "Vrajesh Khumarkhaniya", role: "Partner", email: "vrajesh@codeclovers.in", photo: vrajesh, links: [] },
   ] as Partner[],
   notes: {
     title: ["How we", "like to work"],
@@ -73,16 +73,11 @@ export const contact = {
   whatsapp: "918460342303",
   phone: "+91 84603 42303",
   email: "info@codeclovers.in",
-  // The list of addresses on the Contact page. "photo" is optional; without it an @ sign is shown.
-  inboxesTitle: ["Write to", "us directly"],
-  inboxesText: "Pick the address that fits. Not sure which one? Use info@codeclovers.in.",
+  // Shown on the Contact page. The partners' own addresses are on their cards on the About page.
   inboxes: [
-    { name: "General", text: "Questions, support and anything else", email: "info@codeclovers.in" },
+    { name: "General information", text: "Questions, support and anything else", email: "info@codeclovers.in" },
     { name: "Sales", text: "New projects, plans and prices", email: "sales@codeclovers.in" },
-    { name: "Palak", text: "Developer", email: "palak@codeclovers.in", photo: codeclover },
-    { name: "Panth", text: "Developer", email: "panth@codeclovers.in", photo: panth },
-    { name: "Vrajesh", text: "Partner", email: "vrajesh@codeclovers.in", photo: vrajesh },
-  ] as { name: string; text: string; email: string; photo?: StaticImageData }[],
+  ],
   notes: {
     title: ["What happens", "next"],
     items: [

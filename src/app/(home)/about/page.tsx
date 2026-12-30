@@ -20,7 +20,7 @@ const panels = ["bg-mint", "bg-white lg:mt-[5rem]", "bg-coral lg:mt-[2.5rem]"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
 
 const people = about.partners.map((p) => ({
-  "@type": "Person", name: p.name, jobTitle: p.role, worksFor: company, email: p.links.find((l) => l.label === "Email")?.href.replace("mailto:", ""), sameAs: p.links.filter((l) => l.href.startsWith("https")).map((l) => l.href),
+  "@type": "Person", name: p.name, jobTitle: p.role, worksFor: company, email: p.email, sameAs: p.links.filter((l) => l.href.startsWith("https")).map((l) => l.href),
 }));
 
 export default function AboutPage() {
@@ -65,6 +65,10 @@ export default function AboutPage() {
                       <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" aria-label={`${l.label}, ${p.name}`} className="rounded-full bg-white px-4 py-3 text-sm font-medium transition-colors duration-300 hover:bg-leaf lg:text-base">{l.label}</a>
                     ))}
                   </div>
+                  <a href={`mailto:${p.email}`} aria-label={`Email ${p.name}, ${p.email}`} className="flex w-full items-center justify-between gap-3 rounded-full bg-white px-5 py-3.5 text-base font-medium transition-colors duration-300 hover:bg-leaf lg:px-[1.5rem] lg:py-[1rem] lg:text-[1.15rem]">
+                    {p.email}
+                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </a>
                 </div>
               </li>
             ))}
