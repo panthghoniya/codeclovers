@@ -5,6 +5,7 @@ import JsonLd from "@/components/landing/JsonLd";
 import { Footer, Header } from "@/components/landing/shared";
 import { content } from "@/content";
 import { cases } from "@/pages-content";
+import { servicePages } from "@/service-pages";
 import { breadcrumbs, seo } from "@/seo";
 
 export const metadata: Metadata = seo({
@@ -29,6 +30,7 @@ const groups = [
       ...content.nav.links.map((l) => ({ ...l, text: about[l.href] })),
     ],
   },
+  { name: "Services", links: servicePages.map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: s.seoText })) },
   { name: "Projects", links: cases.map((c) => ({ label: c.name, href: `/project/${c.id}`, text: c.text })) },
   { name: "Guides", links: posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}`, text: p.summary })) },
 ];

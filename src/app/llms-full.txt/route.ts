@@ -2,6 +2,7 @@
 import { posts, type Post } from "@/blog-content";
 import { about, cases, contact, services } from "@/pages-content";
 import { organization, site } from "@/seo";
+import { servicePages } from "@/service-pages";
 import { projects } from "@/work-content";
 
 export const dynamic = "force-static";
@@ -27,6 +28,7 @@ export function GET() {
     `Website: ${site}\nEmail: ${contact.email}\nPhone and WhatsApp: ${contact.phone}`,
     `# About\n\n${about.text}\n\n${about.statement}\n\nPartners:\n${list(about.partners.map((p) => `${p.name}, ${p.role}`))}\n\n${notes(about.notes.items)}`,
     `# Services\n\n${services.text}\n\n${list(services.list.map((s) => `${s.name}: ${s.text}`))}\n\n## How we work\n\n${list(services.steps.map((s) => `${s.name}: ${s.text}`))}\n\n## Common questions\n\n${questions(services.faqs)}`,
+    ...servicePages.map((s) => [`## ${s.title}`, `Address: ${site}/services/${s.slug}`, s.answer, list(s.includes.map((i) => `${i.name}: ${i.text}`)), s.tableText, table(s.table), notes(s.points.items), questions(s.faqs)].join("\n\n").replaceAll("](/", `](${site}/`)),
     `# Work\n\n${list(projects.map((p) => `[${p.name}](${p.url}): ${p.text}`))}`,
     ...cases.map((c) => `## ${c.name}\n\nAddress: ${site}/project/${c.id}\n\n${c.text}\n\nBuilt with: ${c.tech.join(", ")}\n\n${notes(c.notes.items)}`),
     "# Guides",

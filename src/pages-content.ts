@@ -8,14 +8,15 @@ import { content } from "@/content";
 export const services = {
   title: ["What", "we do"],
   text: "From the first sketch to the server behind it. Take one service, or hand us the whole site.",
-  // In the same order as the drawings in ServiceScenes.tsx.
+  // "scene" is the drawing in ServiceScenes.tsx. "page" is the service's own page, written in service-pages.ts.
   list: [
-    { name: "Website development", text: "Fast, custom websites that lift your brand and work well on every device." },
-    { name: "Shopify stores", text: "Clear product pages, a smooth checkout and a theme designed around your brand." },
-    { name: "Front-end", text: "Interfaces that look sharp and are easy to use." },
-    { name: "Speed and SEO", text: "Quicker pages and a cleaner structure, so more customers find you on search." },
-    { name: "Back-end", text: "The part visitors never see: a solid structure your site can grow on." },
-  ],
+    { name: "Website development", text: "Fast, custom websites that lift your brand and work well on every device.", scene: 0, page: "custom-website-development" },
+    { name: "Shopify stores", text: "Clear product pages, a smooth checkout and a theme designed around your brand.", scene: 1, page: "shopify-store-development" },
+    { name: "Custom ERP", text: "Stock, purchase, production, sales and reports in one system that follows your own process.", scene: 5, page: "custom-erp-development" },
+    { name: "Front-end", text: "Interfaces that look sharp and are easy to use.", scene: 2 },
+    { name: "Speed and SEO", text: "Quicker pages and a cleaner structure, so more customers find you on search.", scene: 3, page: "seo-services-for-small-business" },
+    { name: "Back-end", text: "The part visitors never see: a solid structure your site can grow on.", scene: 4 },
+  ] as { name: string; text: string; scene: number; page?: string }[],
   stepsTitle: ["How", "we work"],
   steps: [
     { name: "Discover", text: "We look at where you stand, who you compete with and what the site has to do." },
@@ -81,7 +82,7 @@ export const contact = {
       { name: "Choosing between WhatsApp and email", text: "WhatsApp works best for a quick question or for sending photos from your phone. Email is better when you want to attach documents or keep a longer record. The form above can open either one with your answers already filled in, so you can read the message before you send it." },
     ],
   },
-  interests: ["Website", "Shopify store", "Redesign", "Speed and SEO", "Something else"],
+  interests: ["Website", "Shopify store", "Custom ERP", "Redesign", "Speed and SEO", "Something else"],
 };
 
 // Project pages: /project/1, /project/2 and so on. "name" must match a project in work-content.ts.

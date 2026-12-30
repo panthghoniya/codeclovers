@@ -42,6 +42,16 @@ export const content = {
     { title: "Get a competitive advantage", text: "Fast pages, built to be found on Google" },
   ],
 
+  buildTitle: ["What we", "can build"],
+  buildText: "Code Clover is a web studio in Gujarat. We work with manufacturers, exporters, shops and service businesses across India, from a first website to the software that runs the daily work.",
+  // The names link to the pages in service-pages.ts.
+  build: [
+    { name: "Business websites", text: "Custom pages that open fast, explain what you do and bring enquiries by phone, WhatsApp or form.", href: "/services/custom-website-development" },
+    { name: "Shopify stores", text: "An online store with clear product pages, UPI and card payment, and training so that you can run it yourself.", href: "/services/shopify-store-development" },
+    { name: "Custom ERP software", text: "Stock, purchase, production, orders and payments in one system, built around your own process, one module at a time.", href: "/services/custom-erp-development" },
+    { name: "Speed and SEO", text: "Technical fixes, better structure and helpful content, so that more of the right people find you on Google.", href: "/services/seo-services-for-small-business" },
+  ],
+
   reviewsTitle: ["What", "people say"],
   // Only real words from real clients, used with their permission. Add them like this:
   // { name: "Person, Company", text: "What they wrote to you." },

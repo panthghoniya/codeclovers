@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -36,19 +37,22 @@ export default function ServiceShowcase() {
   };
 
   return (
-    <section ref={root} aria-label="Services" className="relative px-5 pb-20 lg:h-[380vh] lg:px-[5.4vw] lg:pb-0">
-      <ul className="grid gap-12 sm:grid-cols-2 sm:gap-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:gap-[1.3rem] lg:pt-[4rem]">
+    <section ref={root} aria-label="Services" className="relative px-5 pb-20 lg:h-[440vh] lg:px-[5.4vw] lg:pb-0">
+      <ul className="grid gap-12 sm:grid-cols-2 sm:gap-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:gap-[1.1rem] lg:pt-[4rem]">
         {services.list.map((s, i) => {
           const on = active === i;
-          const { art, panel } = serviceScenes[i];
+          const { art, panel } = serviceScenes[s.scene];
           return (
             <li key={s.name} className="flex flex-col-reverse justify-end lg:block lg:w-[46%]">
               <div className="mt-5 lg:mt-0">
-                <h2 className={`text-3xl leading-[1.05] font-medium tracking-tight transition-colors duration-500 lg:text-[3.5rem] ${on ? "" : "lg:text-ink/45 lg:hover:text-ink"}`}>
+                <h2 className={`text-3xl leading-[1.05] font-medium tracking-tight transition-colors duration-500 lg:text-[3.2rem] ${on ? "" : "lg:text-ink/45 lg:hover:text-ink"}`}>
                   <button type="button" onClick={() => jump(i)} aria-current={on || undefined} className="text-left max-lg:pointer-events-none lg:cursor-pointer">{s.name}</button>
                 </h2>
                 <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none ${on ? "lg:grid-rows-[1fr]" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
-                  <p className="overflow-hidden text-base leading-normal font-medium lg:max-w-[27rem] lg:text-[1.25rem]"><span className="block pt-2 lg:pt-[0.8rem] lg:pb-[0.6rem]">{s.text}</span></p>
+                  <p className="overflow-hidden text-base leading-normal font-medium lg:max-w-[27rem] lg:text-[1.25rem]"><span className="block pt-2 lg:pt-[0.8rem] lg:pb-[0.6rem]">
+                    {s.text}
+                    {s.page && <Link href={`/services/${s.page}`} tabIndex={on ? undefined : -1} className="mt-2 block w-fit underline underline-offset-4">More about {s.name.toLowerCase().replace("erp", "ERP").replace("shopify", "Shopify").replace("seo", "SEO")}</Link>}
+                  </span></p>
                 </div>
               </div>
               <div

@@ -1,8 +1,9 @@
 // The blog. Longer guides about cost and choosing are in src/posts; the shorter ones are below. To add one, copy a block and change the text.
 // The first post is shown large at the top of the blog page.
-// "scene" picks the drawing: 0 website, 1 store, 2 design, 3 speed, 4 server.
+// "scene" picks the drawing: 0 website, 1 store, 2 design, 3 speed, 4 server, 5 ERP.
 
 import { choosingPosts } from "@/posts/choosing";
+import { erpPosts } from "@/posts/erp";
 import { costPosts } from "@/posts/costs";
 
 export type Post = {
@@ -169,7 +170,7 @@ const shortGuides: Post[] = [
   },
 ];
 
-export const posts: Post[] = [...costPosts, ...choosingPosts, ...shortGuides];
+export const posts: Post[] = [...costPosts, ...erpPosts, ...choosingPosts, ...shortGuides];
 
 /** All the words a reader sees in the article. */
 export const wordCount = (post: Post) =>

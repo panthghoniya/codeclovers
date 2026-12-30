@@ -13,7 +13,7 @@ import { content } from "@/content";
 import { albertItalic } from "@/fonts/albert";
 import { organization, seo, site } from "@/seo";
 
-const { cta, intro, servicesTitle, services, banner, featuresTitle, features, reviewsTitle, reviews, clientsTitle, clientCards, closing } = content;
+const { cta, intro, servicesTitle, services, banner, featuresTitle, features, buildTitle, buildText, build, reviewsTitle, reviews, clientsTitle, clientCards, closing } = content;
 
 const featureLayout = [
   { icon: <TaskList />, box: "0 0 130 100", pos: "lg:top-[42.5rem] lg:left-[12.8%]" },
@@ -101,6 +101,27 @@ export default function Home() {
                   <h3 className="mt-6 max-w-[15rem] text-2xl leading-none font-medium tracking-tight lg:text-[1.8rem]">{f.title}</h3>
                   <p className="mt-3 text-base leading-normal font-medium lg:text-[1.15rem]">{f.text}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* What we build, with a link to each service page */}
+        <section className="bg-white px-5 py-20 lg:px-[5.4vw] lg:py-[8rem]">
+          <div className="lg:flex lg:items-end lg:justify-between lg:gap-[4rem]">
+            <Heading lines={buildTitle} />
+            <p className="mt-6 max-w-[34rem] text-base leading-normal font-medium lg:mt-0 lg:mb-3 lg:text-[1.25rem]">{buildText}</p>
+          </div>
+          <ul className="mt-12 lg:mt-[4rem]">
+            {build.map((b) => (
+              <li key={b.href} data-fade className="border-t border-black/15">
+                <Link href={b.href} className="group grid items-center gap-3 py-7 lg:grid-cols-[26rem_1fr_auto] lg:gap-[3rem] lg:py-[2.2rem]">
+                  <h3 className="text-2xl leading-tight font-medium tracking-tight lg:text-[2.3rem]">{b.name}</h3>
+                  <p className="max-w-[38rem] text-base leading-normal font-medium lg:text-[1.2rem]">{b.text}</p>
+                  <span aria-hidden className="hidden size-[3.6rem] place-items-center rounded-full bg-paper transition-colors duration-300 group-hover:bg-leaf lg:grid">
+                    <svg viewBox="0 0 16 16" className="size-5 fill-none stroke-ink stroke-[1.3] transition-transform duration-300 group-hover:translate-x-1"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

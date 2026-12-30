@@ -9,13 +9,13 @@ import { services } from "@/pages-content";
 import { breadcrumbs, company, faqPage, seo, site } from "@/seo";
 
 export const metadata: Metadata = seo({
-  title: "Web Design, Shopify and SEO Services | Code Clover",
-  description: "Website development, Shopify stores, front-end, back-end, speed and SEO services. See how Code Clover plans, designs, builds and launches your site.",
+  title: "Website, Shopify, ERP and SEO Services | Code Clover",
+  description: "Website development, Shopify stores, custom ERP software, speed and SEO services. See how Code Clover plans, designs, builds and launches your site.",
   path: "/services",
 });
 
 const offered = services.list.map((s) => ({
-  "@type": "Service", name: s.name, description: s.text, serviceType: s.name, provider: company, url: `${site}/services`, areaServed: { "@type": "Country", name: "India" },
+  "@type": "Service", name: s.name, description: s.text, serviceType: s.name, provider: company, url: `${site}/services${s.page ? `/${s.page}` : ""}`, areaServed: { "@type": "Country", name: "India" },
 }));
 
 export default function ServicesPage() {

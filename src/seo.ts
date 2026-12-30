@@ -33,12 +33,12 @@ export const organization = {
   url: site,
   logo: `${site}/logo/app-icon.png`,
   image: `${site}/og.png`,
-  description: "Code Clover designs and builds fast websites and Shopify stores for growing businesses.",
+  description: "Code Clover designs and builds fast websites, Shopify stores and custom ERP software for growing businesses.",
   email: "foundrs.codeclover@gmail.com",
   telephone: "+918460342303",
   address: { "@type": "PostalAddress", addressRegion: "Gujarat", addressCountry: "IN" },
   areaServed: { "@type": "Country", name: "India" },
-  knowsAbout: ["Website development", "Shopify stores", "Website redesign", "Website speed", "SEO", "Next.js"],
+  knowsAbout: ["Website development", "Shopify stores", "Custom ERP software", "Website redesign", "Website speed", "SEO", "Next.js"],
 };
 
 /** Refers to the full company details on the home page. */

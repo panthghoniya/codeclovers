@@ -15,7 +15,7 @@ Contact: ${organization.email}, ${organization.telephone}
 Full text of every page: ${site}/llms-full.txt
 
 ## Services
-${services.list.map((s) => `- [${s.name}](${site}/services): ${s.text}`).join("\n")}
+${services.list.map((s) => `- [${s.name}](${site}/services${s.page ? `/${s.page}` : ""}): ${s.text}`).join("\n")}
 
 ## Work
 ${cases.map((c) => `- [${c.name}](${site}/project/${c.id}): ${c.text}`).join("\n")}

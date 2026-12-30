@@ -58,10 +58,26 @@ const BackEnd = () => (
   </Sketch>
 );
 
+const Erp = () => (
+  <Sketch>
+    <path d="M210 170V84M210 170L88 108M210 170L332 108M210 170L88 246M210 170L332 246M210 170V268" strokeDasharray="5 6" />
+    <rect x="150" y="122" width="120" height="96" rx="14" fill="#fff" /><path d="M150 146H270M166 134h1M178 134h1" />
+    <path d="M168 200V182M188 200V166M208 200V176M228 200V158M248 200V170" strokeWidth={9} stroke={LEAF} /><path d="M162 204H258" />
+    <g transform="translate(176 22)"><path d="M0 18L34 2L68 18V56L34 72L0 56Z" fill={CORAL} /><path d="M0 18L34 34L68 18M34 34V72M17 10L51 26" /></g>
+    <g transform="translate(36 72)"><path d="M0 64V26L24 40V26L48 40V26L72 40V64Z" fill={MINT} /><path d="M8 26V4H20V32M14 52h8M32 52h8M50 52h8" /></g>
+    <g transform="translate(300 74)"><rect width="64" height="68" rx="8" fill="#fff" /><path d="M12 18H52M12 32H52M12 46H34" /><circle cx="50" cy="54" r="13" fill={LEAF} /><path d="M44 54l4 5 8-9" /></g>
+    <g transform="translate(36 222)"><path d="M0 8H48V46H0ZM48 20H64L76 32V46H48Z" fill="#fff" /><circle cx="18" cy="48" r="8" fill={CORAL} /><circle cx="60" cy="48" r="8" fill={CORAL} /></g>
+    <g transform="translate(300 222)"><rect y="4" width="72" height="48" rx="8" fill={MINT} /><path d="M0 18H72" /><circle cx="52" cy="36" r="7" fill="#fff" /><path d="M10 36H32" /></g>
+    <g transform="translate(180 260)"><circle cx="30" cy="16" r="14" fill="#fff" /><path d="M2 58Q4 34 30 34Q56 34 58 58Z" fill={LEAF} /></g>
+    <Spark x={284} y={42} r={12} /><Spark x={124} y={40} r={8} /><Spark x={270} y={300} r={10} />
+  </Sketch>
+);
+
 export const serviceScenes = [
   { art: <Website />, panel: "bg-mint" },
   { art: <Store />, panel: "bg-coral" },
   { art: <FrontEnd />, panel: "bg-leaf" },
   { art: <Speed />, panel: "bg-white" },
   { art: <BackEnd />, panel: "bg-mint" },
+  { art: <Erp />, panel: "bg-white" },
 ];
