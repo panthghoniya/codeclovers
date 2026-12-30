@@ -20,7 +20,7 @@ const panels = ["bg-mint", "bg-white lg:mt-[5rem]", "bg-coral lg:mt-[2.5rem]"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
 
 const people = about.partners.map((p) => ({
-  "@type": "Person", name: p.name, jobTitle: p.role, worksFor: company, sameAs: p.links.filter((l) => l.href.startsWith("https")).map((l) => l.href),
+  "@type": "Person", name: p.name, jobTitle: p.role, worksFor: company, email: p.links.find((l) => l.label === "Email")?.href.replace("mailto:", ""), sameAs: p.links.filter((l) => l.href.startsWith("https")).map((l) => l.href),
 }));
 
 export default function AboutPage() {

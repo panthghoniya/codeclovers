@@ -78,7 +78,7 @@ export const content = {
   footer: {
     copyright: "© 2026 Code Clover",
     links: [
-      { label: "Email", href: "mailto:foundrs.codeclover@gmail.com" },
+      { label: "Email", href: "mailto:info@codeclovers.in" },
       { label: "WhatsApp", href: whatsapp },
     ],
   },

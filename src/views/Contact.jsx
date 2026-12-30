@@ -90,12 +90,12 @@ export default function Contact() {
             `*Message:* ${formData.message}`;
         window.open(`https://wa.me/${waPhone}?text=${waText}`, '_blank');
 
-        // Email to foundrs.codeclover@gmail.com
+        // Email to info@codeclovers.in
         const mailSubject = encodeURIComponent(`New Inquiry from ${formData.name} - Code Clover`);
         const mailBody = encodeURIComponent(
             `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nInterest: ${formData.interest}\n\nMessage:\n${formData.message}`
         );
-        window.open(`mailto:foundrs.codeclover@gmail.com?subject=${mailSubject}&body=${mailBody}`);
+        window.open(`mailto:info@codeclovers.in?subject=${mailSubject}&body=${mailBody}`);
 
         setStatus('success');
         setFormData({ name: '', email: '', phone: '', interest: '', message: '' });
@@ -280,8 +280,8 @@ export default function Contact() {
 
                             <p className="text-white/30 text-xs tracking-wide text-center">
                                 Your inquiry will be sent to{' '}
-                                <a href="mailto:foundrs.codeclover@gmail.com" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">
-                                    foundrs.codeclover@gmail.com
+                                <a href="mailto:info@codeclovers.in" className="text-purple-400 hover:text-purple-300 underline underline-offset-2">
+                                    info@codeclovers.in
                                 </a>
                                 {' '}&amp; WhatsApp{' '}
                                 <a href="tel:+918460342303" className="text-blue-400 hover:text-blue-300">

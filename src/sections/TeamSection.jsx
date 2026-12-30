@@ -15,14 +15,14 @@ const teamMembers = [
         role: 'Developer',
         img: palakImg,
         bio: 'I craft digital experiences where design meets logic. From Shopify stores to modern web interfaces, I focus on making things simple, fast, and effective.',
-        socials: { linkedin: 'https://www.linkedin.com/in/palak-dhalani-b58203345/', email: 'palakdhalani17@gmail.com' }
+        socials: { linkedin: 'https://www.linkedin.com/in/palak-dhalani-b58203345/', email: 'palak@codeclovers.in' }
     },
     {
         name: 'Panth',
         role: 'Developer',
         img: panthImg,
         bio: 'I craft digital experiences where design meets logic. From Shopify stores to modern web interfaces, I focus on making things simple, fast, and effective.',
-        socials: { linkedin: 'https://www.linkedin.com/in/panth-ghoniya-920757397/', email: 'ghoniyapanth5@gmail.com' }
+        socials: { linkedin: 'https://www.linkedin.com/in/panth-ghoniya-920757397/', email: 'panth@codeclovers.in' }
     }
 ];
 

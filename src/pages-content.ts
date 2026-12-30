@@ -44,13 +44,13 @@ export const about = {
   partners: [
     {
       name: "Palak", role: "Developer", photo: codeclover,
-      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/palak-dhalani-b58203345/" }, { label: "Email", href: "mailto:palakdhalani17@gmail.com" }],
+      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/palak-dhalani-b58203345/" }, { label: "Email", href: "mailto:palak@codeclovers.in" }],
     },
     {
       name: "Panth", role: "Developer", photo: panth,
-      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/panth-ghoniya-920757397/" }, { label: "Email", href: "mailto:ghoniyapanth5@gmail.com" }],
+      links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/panth-ghoniya-920757397/" }, { label: "Email", href: "mailto:panth@codeclovers.in" }],
     },
-    { name: "Vrajesh Khumarkhaniya", role: "Partner", photo: vrajesh, links: [] },
+    { name: "Vrajesh Khumarkhaniya", role: "Partner", photo: vrajesh, links: [{ label: "Email", href: "mailto:vrajesh@codeclovers.in" }] },
   ] as Partner[],
   notes: {
     title: ["How we", "like to work"],
@@ -72,7 +72,17 @@ export const contact = {
   text: "Have a project in mind, or just want to say hi? Send us a message.",
   whatsapp: "918460342303",
   phone: "+91 84603 42303",
-  email: "foundrs.codeclover@gmail.com",
+  email: "info@codeclovers.in",
+  // The list of addresses on the Contact page. "photo" is optional; without it an @ sign is shown.
+  inboxesTitle: ["Write to", "us directly"],
+  inboxesText: "Pick the address that fits. Not sure which one? Use info@codeclovers.in.",
+  inboxes: [
+    { name: "General", text: "Questions, support and anything else", email: "info@codeclovers.in" },
+    { name: "Sales", text: "New projects, plans and prices", email: "sales@codeclovers.in" },
+    { name: "Palak", text: "Developer", email: "palak@codeclovers.in", photo: codeclover },
+    { name: "Panth", text: "Developer", email: "panth@codeclovers.in", photo: panth },
+    { name: "Vrajesh", text: "Partner", email: "vrajesh@codeclovers.in", photo: vrajesh },
+  ] as { name: string; text: string; email: string; photo?: StaticImageData }[],
   notes: {
     title: ["What happens", "next"],
     items: [

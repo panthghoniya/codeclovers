@@ -126,8 +126,8 @@ function FullScreenMenu({ isOpen, onClose }) {
                                 className="mb-10"
                             >
                                 <h4 className="text-[#f7986f] text-xs font-bold tracking-[0.2em] uppercase mb-4">Get in touch</h4>
-                                <a href="mailto:foundrs.codeclover@gmail.com" className="text-xl md:text-2xl text-white hover:text-white/70 transition-colors font-light relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-white/30 after:hover:bg-white transition-all">
-                                    foundrs.codeclover@gmail.com
+                                <a href="mailto:info@codeclovers.in" className="text-xl md:text-2xl text-white hover:text-white/70 transition-colors font-light relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-white/30 after:hover:bg-white transition-all">
+                                    info@codeclovers.in
                                 </a>
                             </motion.div>
 
