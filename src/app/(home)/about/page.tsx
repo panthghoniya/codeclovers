@@ -8,7 +8,7 @@ import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import { Heading, PillButton } from "@/components/landing/ui";
 import { about } from "@/pages-content";
-import { breadcrumbs, seo } from "@/seo";
+import { breadcrumbs, company, seo, webPage } from "@/seo";
 
 export const metadata: Metadata = seo({
   title: "About Us: Meet the Partners | Code Clover",
@@ -19,10 +19,14 @@ export const metadata: Metadata = seo({
 const panels = ["bg-mint", "bg-white lg:mt-[5rem]", "bg-coral lg:mt-[2.5rem]"];
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
 
+const people = about.partners.map((p) => ({
+  "@type": "Person", name: p.name, jobTitle: p.role, worksFor: company, sameAs: p.links.filter((l) => l.href.startsWith("https")).map((l) => l.href),
+}));
+
 export default function AboutPage() {
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["About", "/about"]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["About", "/about"]]), webPage("AboutPage", "About Code Clover", "/about"), ...people]} />
       <Animations />
       <Header pills />
       <main>

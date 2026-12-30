@@ -6,7 +6,7 @@ import JsonLd from "@/components/landing/JsonLd";
 import Notes from "@/components/landing/Notes";
 import { Footer, Header } from "@/components/landing/shared";
 import { contact } from "@/pages-content";
-import { breadcrumbs, seo } from "@/seo";
+import { breadcrumbs, organization, seo, webPage } from "@/seo";
 
 export const metadata: Metadata = seo({
   title: "Contact Us: Start Your Website | Code Clover",
@@ -17,7 +17,7 @@ export const metadata: Metadata = seo({
 export default function ContactPage() {
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["Contact", "/contact"]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Contact", "/contact"]]), webPage("ContactPage", "Contact Code Clover", "/contact"), organization]} />
       <Animations />
       <Header pills />
       <main className="flex min-h-svh flex-col bg-leaf px-5 pt-32 lg:px-[2.4vw] lg:pt-[8.5rem]">

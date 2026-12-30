@@ -6,8 +6,8 @@ import { Closing, Header } from "@/components/landing/shared";
 import WorkFan from "@/components/landing/WorkFan";
 import WorkGrid from "@/components/landing/WorkGrid";
 import WorkProcess from "@/components/landing/WorkProcess";
-import { work } from "@/work-content";
-import { breadcrumbs, seo } from "@/seo";
+import { projects, work } from "@/work-content";
+import { breadcrumbs, itemList, seo, webPage } from "@/seo";
 
 export const metadata: Metadata = seo({
   title: "Our Work: Websites and Online Stores | Code Clover",
@@ -18,7 +18,7 @@ export const metadata: Metadata = seo({
 export default function WorkPage() {
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"]]), webPage("CollectionPage", "Websites and stores by Code Clover", "/work", { mainEntity: itemList(projects.map(({ name, url }) => ({ name, url }))) })]} />
       <Animations />
       <Header pills />
       <main>

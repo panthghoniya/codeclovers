@@ -7,7 +7,7 @@ import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
 import { PillButton } from "@/components/landing/ui";
 import { cases } from "@/pages-content";
-import { breadcrumbs, seo } from "@/seo";
+import { breadcrumbs, company, seo, site as pageSite } from "@/seo";
 import { projects, work } from "@/work-content";
 
 type Props = { params: Promise<{ id: string }> };
@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: Props) {
   const { id, name, text, tech, notes, site, next } = find((await params).id);
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"], [name, `/project/${id}`]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Work", "/work"], [name, `/project/${id}`]]), { "@type": "CreativeWork", name: `${name} website`, description: text, url: `${pageSite}/project/${id}`, creator: company, sameAs: site.url, keywords: tech }]} />
       <Animations />
       <Header pills />
       <main>

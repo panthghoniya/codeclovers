@@ -6,7 +6,7 @@ import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import Stairs from "@/components/landing/Stairs";
 import { services } from "@/pages-content";
-import { breadcrumbs, seo } from "@/seo";
+import { breadcrumbs, company, faqPage, seo, site } from "@/seo";
 
 export const metadata: Metadata = seo({
   title: "Web Design, Shopify and SEO Services | Code Clover",
@@ -14,10 +14,14 @@ export const metadata: Metadata = seo({
   path: "/services",
 });
 
+const offered = services.list.map((s) => ({
+  "@type": "Service", name: s.name, description: s.text, serviceType: s.name, provider: company, url: `${site}/services`, areaServed: { "@type": "Country", name: "India" },
+}));
+
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["Services", "/services"]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Services", "/services"]]), ...offered, faqPage(services.faqs)]} />
       <Animations />
       <Header pills />
       <main>

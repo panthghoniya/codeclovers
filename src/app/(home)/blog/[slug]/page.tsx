@@ -7,7 +7,7 @@ import { RichText, Table } from "@/components/landing/ArticleParts";
 import { serviceScenes } from "@/components/landing/ServiceScenes";
 import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
-import { breadcrumbs, organization, seo, site } from "@/seo";
+import { breadcrumbs, faqPage, organization, seo, site } from "@/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,9 +35,7 @@ export default async function PostPage({ params }: Props) {
     "@type": "BlogPosting", headline: post.title, description: post.seoText, datePublished: post.date, dateModified: post.date, wordCount: wordCount(post), inLanguage: "en", image: `${site}/og.png`,
     mainEntityOfPage: site + path, author: organization, publisher: organization,
   };
-  const faq = post.faqs && {
-    "@type": "FAQPage", mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
+  const faq = post.faqs && faqPage(post.faqs);
   const contents = [...post.sections.map((s) => s.heading), ...(post.faqs ? ["Common questions"] : [])];
   // Long titles need a smaller size to stay on the first screen.
   const size = post.title.length > 60 ? "text-[2.2rem] lg:text-[3.7rem]" : "text-[2.7rem] lg:text-[5rem]";

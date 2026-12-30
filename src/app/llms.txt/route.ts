@@ -12,6 +12,8 @@ export function GET() {
 
 Contact: ${organization.email}, ${organization.telephone}
 
+Full text of every page: ${site}/llms-full.txt
+
 ## Services
 ${services.list.map((s) => `- [${s.name}](${site}/services): ${s.text}`).join("\n")}
 

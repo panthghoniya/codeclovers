@@ -6,7 +6,7 @@ import { serviceScenes } from "@/components/landing/ServiceScenes";
 import JsonLd from "@/components/landing/JsonLd";
 import Notes from "@/components/landing/Notes";
 import { Closing, Header } from "@/components/landing/shared";
-import { breadcrumbs, seo } from "@/seo";
+import { breadcrumbs, itemList, seo, site, webPage } from "@/seo";
 
 export const metadata: Metadata = seo({
   title: "Website and Shopify Guides | Code Clover Blog",
@@ -18,7 +18,7 @@ export default function BlogPage() {
   const [first, ...rest] = posts;
   return (
     <>
-      <JsonLd items={[breadcrumbs([["Home", "/"], ["Blog", "/blog"]])]} />
+      <JsonLd items={[breadcrumbs([["Home", "/"], ["Blog", "/blog"]]), webPage("CollectionPage", "Website and Shopify guides", "/blog", { mainEntity: itemList(posts.map((p) => ({ name: p.title, url: `${site}/blog/${p.slug}` }))) })]} />
       <Animations />
       <Header pills />
       <main>

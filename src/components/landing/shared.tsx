@@ -35,7 +35,7 @@ export function Footer() {
     <footer className="mt-auto flex w-full flex-wrap items-center gap-x-10 gap-y-3 pr-20 pb-7 text-left text-sm font-medium lg:pr-[6.5rem] lg:pl-[1.5vw] lg:text-base">
       <nav aria-label="Footer" className="w-full lg:order-2 lg:mr-auto lg:w-auto">
         <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:gap-x-8">
-          {[{ label: "Home", href: "/" }, ...nav.links].map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1 underline-offset-4 hover:underline">{l.label}</Link></li>)}
+          {[{ label: "Home", href: "/" }, ...nav.links, { label: "Sitemap", href: "/sitemap" }].map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1 underline-offset-4 hover:underline">{l.label}</Link></li>)}
         </ul>
       </nav>
       <p className="lg:order-1">{footer.copyright}</p>
