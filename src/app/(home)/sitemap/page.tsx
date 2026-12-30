@@ -13,10 +13,24 @@ export const metadata: Metadata = seo({
   path: "/sitemap",
 });
 
+const about: Record<string, string> = {
+  "/work": "Ten websites and online stores we have built, with a filter for each type of business.",
+  "/services": "What we do, how a project runs from first talk to launch, and answers to common questions.",
+  "/about": "Who we are, how we like to work and the partners you will talk to.",
+  "/blog": "Practical guides about cost, Shopify, redesign, speed and care after launch.",
+  "/contact": "Send us your idea on WhatsApp or by email, and see what happens next.",
+};
+
 const groups = [
-  { name: "Main pages", links: [{ label: "Home", href: "/" }, ...content.nav.links] },
-  { name: "Projects", links: cases.map((c) => ({ label: c.name, href: `/project/${c.id}` })) },
-  { name: "Guides", links: posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })) },
+  {
+    name: "Main pages",
+    links: [
+      { label: "Home", href: "/", text: "A short introduction to Code Clover, our services and recent work." },
+      ...content.nav.links.map((l) => ({ ...l, text: about[l.href] })),
+    ],
+  },
+  { name: "Projects", links: cases.map((c) => ({ label: c.name, href: `/project/${c.id}`, text: c.text })) },
+  { name: "Guides", links: posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}`, text: p.summary })) },
 ];
 
 export default function SitemapPage() {
@@ -30,8 +44,13 @@ export default function SitemapPage() {
           {groups.map((g) => (
             <section key={g.name} className="border-t border-black/15 py-8 lg:grid lg:grid-cols-[1fr_44rem] lg:gap-[4rem] lg:py-[2.6rem]">
               <h2 className="text-2xl leading-tight font-medium tracking-tight lg:text-[2.1rem]">{g.name}</h2>
-              <ul className="mt-4 grid gap-1 lg:mt-0">
-                {g.links.map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1.5 text-[1.1rem] leading-snug font-medium underline-offset-4 hover:underline lg:text-[1.3rem]">{l.label}</Link></li>)}
+              <ul className="mt-4 grid gap-5 lg:mt-0 lg:gap-[1.6rem]">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="inline-block py-1 text-[1.1rem] leading-snug font-medium underline-offset-4 hover:underline lg:text-[1.3rem]">{l.label}</Link>
+                    <p className="text-base leading-normal text-ink/70 lg:text-[1.1rem]">{l.text}</p>
+                  </li>
+                ))}
               </ul>
             </section>
           ))}
