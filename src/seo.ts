@@ -9,7 +9,7 @@ export const site = "https://www.codeclovers.in";
  */
 export const googleVerification = "";
 
-type Page = { title: string; description: string; path: string; article?: { date: string } };
+type Page = { title: string; description: string; path: string; article?: { date: string; updated?: string } };
 
 /** Title, description, canonical address and social preview for one page. */
 export function seo({ title, description, path, article }: Page): Metadata {
@@ -21,7 +21,7 @@ export function seo({ title, description, path, article }: Page): Metadata {
     alternates: { canonical: path, types: { "application/rss+xml": [{ url: "/feed.xml", title: "Code Clover guides" }] } },
     // Lets search engines show long snippets and large pictures.
     robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
-    openGraph: article ? { ...shared, type: "article", publishedTime: article.date } : { ...shared, type: "website" },
+    openGraph: article ? { ...shared, type: "article", publishedTime: article.date, modifiedTime: article.updated ?? article.date } : { ...shared, type: "website" },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }

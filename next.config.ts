@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     return [
       // Visitors and search engines on the old address go to the same page on our own domain.
       { source: "/:path*", has: [{ type: "host", value: "codeclovers.vercel.app" }], destination: "https://www.codeclovers.in/:path*", permanent: true },
+      // Project pages used to have a number in their address.
+      { source: "/project/1", destination: "/project/zolon-hardware", permanent: true },
+      { source: "/project/2", destination: "/project/spirex-infoways", permanent: true },
+      { source: "/project/3", destination: "/project/shapet-induction", permanent: true },
       // The Work page replaced the older 3D gallery.
       { source: "/portfolio", destination: "/work", permanent: true },
     ];

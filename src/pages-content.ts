@@ -90,9 +90,9 @@ export const contact = {
   interests: ["Website", "Shopify store", "Custom ERP", "Redesign", "Speed and SEO", "Something else"],
 };
 
-// Project pages: /project/1, /project/2 and so on. "name" must match a project in work-content.ts.
+// Project pages, at /project/<id>. "name" must match a project in work-content.ts.
 export const cases = [
-  { id: "1", name: "Zolon Hardware", text: "Zolon Hardware is a premium hardware solutions provider. The site puts its high-quality range first, in a modern layout that is quick to browse.", tech: ["React", "GSAP", "Framer Motion"],
+  { id: "zolon-hardware", name: "Zolon Hardware", text: "Zolon Hardware is a premium hardware solutions provider. The site puts its high-quality range first, in a modern layout that is quick to browse.", tech: ["React", "GSAP", "Framer Motion"],
     notes: {
       title: ["Inside", "the site"],
       items: [
@@ -104,7 +104,7 @@ export const cases = [
       ],
     },
   },
-  { id: "2", name: "Spirex Infoways", text: "Spirex Infoways provides IT services and solutions. We built a platform that highlights what they offer and the technical skill behind it.", tech: ["Next.js", "Tailwind CSS", "Node.js"],
+  { id: "spirex-infoways", name: "Spirex Infoways", text: "Spirex Infoways provides IT services and solutions. We built a platform that highlights what they offer and the technical skill behind it.", tech: ["Next.js", "Tailwind CSS", "Node.js"],
     notes: {
       title: ["Inside", "the site"],
       items: [
@@ -116,7 +116,7 @@ export const cases = [
       ],
     },
   },
-  { id: "3", name: "Shapet Induction", text: "Shapet is an industrial technology company that specialises in manufacturing solutions. We gave them a clean, professional site that shows their place in the industry.", tech: ["React", "Framer Motion", "GSAP"],
+  { id: "shapet-induction", name: "Shapet Induction", text: "Shapet is an industrial technology company that specialises in manufacturing solutions. We gave them a clean, professional site that shows their place in the industry.", tech: ["React", "Framer Motion", "GSAP"],
     notes: {
       title: ["Inside", "the site"],
       items: [

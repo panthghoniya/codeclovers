@@ -24,7 +24,7 @@ const find = (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post } = find((await params).slug);
-  return seo({ title: post.seoTitle, description: post.seoText, path: `/blog/${post.slug}`, article: { date: post.date } });
+  return seo({ title: post.seoTitle, description: post.seoText, path: `/blog/${post.slug}`, article: { date: post.date, updated: post.updated } });
 }
 
 export default async function PostPage({ params }: Props) {
@@ -32,7 +32,7 @@ export default async function PostPage({ params }: Props) {
   const { art, panel } = serviceScenes[post.scene];
   const path = `/blog/${post.slug}`;
   const article = {
-    "@type": "BlogPosting", headline: post.title, description: post.seoText, datePublished: post.date, dateModified: post.date, wordCount: wordCount(post), inLanguage: "en", image: `${site}/og.png`,
+    "@type": "BlogPosting", headline: post.title, description: post.seoText, datePublished: post.date, dateModified: post.updated ?? post.date, wordCount: wordCount(post), inLanguage: "en", image: `${site}/og.png`,
     mainEntityOfPage: site + path, author: organization, publisher: organization,
   };
   const faq = post.faqs && faqPage(post.faqs);

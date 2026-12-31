@@ -52,6 +52,11 @@ export const content = {
     { name: "Speed and SEO", text: "Technical fixes, better structure and helpful content, so that more of the right people find you on Google.", href: "/services/seo-services-for-small-business" },
   ],
 
+  guidesTitle: ["Good to know", "before you start"],
+  // Blog addresses, in the order they are shown on the home page.
+  guides: ["website-development-cost-in-india", "shopify-website-development-cost-in-india", "submit-website-to-google-search", "shopify-or-custom-website", "erp-software-cost-in-india", "web-development-company-in-rajkot"],
+  guidesButton: { label: "All Guides", href: "/blog" },
+
   reviewsTitle: ["What", "people say"],
   // Only real words from real clients, used with their permission. Add them like this:
   // { name: "Person, Company", text: "What they wrote to you." },
@@ -60,9 +65,9 @@ export const content = {
 
   clientsTitle: ["Clients", "we build for"],
   clientCards: [
-    { name: "Zolon Hardware", text: "Aluminium railing maker in Rajkot. The site leads with the product range, then shows how the railings are made and checked.", href: "/project/1" },
-    { name: "Shapet Induction", text: "Maker of induction melting and casting machines, with buyers in many countries. The first screen puts trust first: what the company does, its years of experience and its own building.", href: "/project/3" },
-    { name: "Spirex Infoways", text: "IT services company. One clear message at the top, a short menu and two ways forward for the visitor.", href: "/project/2" },
+    { name: "Zolon Hardware", text: "Aluminium railing maker in Rajkot. The site leads with the product range, then shows how the railings are made and checked.", href: "/project/zolon-hardware" },
+    { name: "Shapet Induction", text: "Maker of induction melting and casting machines, with buyers in many countries. The first screen puts trust first: what the company does, its years of experience and its own building.", href: "/project/shapet-induction" },
+    { name: "Spirex Infoways", text: "IT services company. One clear message at the top, a short menu and two ways forward for the visitor.", href: "/project/spirex-infoways" },
   ],
 
   faqTitle: "FAQ",

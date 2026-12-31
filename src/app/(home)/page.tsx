@@ -10,10 +10,11 @@ import { Heading, PillButton } from "@/components/landing/ui";
 import JsonLd from "@/components/landing/JsonLd";
 import { Closing, Header } from "@/components/landing/shared";
 import { content } from "@/content";
+import { posts, readingTime } from "@/blog-content";
 import { albertItalic } from "@/fonts/albert";
 import { organization, seo, site } from "@/seo";
 
-const { cta, intro, servicesTitle, services, banner, featuresTitle, features, buildTitle, buildText, build, reviewsTitle, reviews, clientsTitle, clientCards, closing } = content;
+const { cta, intro, servicesTitle, services, banner, featuresTitle, features, buildTitle, buildText, build, reviewsTitle, reviews, clientsTitle, clientCards, closing, guidesTitle, guides, guidesButton } = content;
 
 const featureLayout = [
   { icon: <TaskList />, box: "0 0 130 100", pos: "lg:top-[42.5rem] lg:left-[12.8%]" },
@@ -149,6 +150,25 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </section>
+
+        {/* Guides: also how search engines find them from the home page */}
+        <section className="px-5 py-20 lg:px-[5.4vw] lg:py-[8rem]">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <Heading lines={guidesTitle} className="max-lg:text-[9.3vw]" />
+            <PillButton {...guidesButton} />
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-[4rem] lg:grid-cols-3 lg:gap-[1.4rem]">
+            {guides.map((slug) => posts.find((p) => p.slug === slug)!).map((p) => (
+              <li key={p.slug} data-fade>
+                <Link href={`/blog/${p.slug}`} className="flex h-full flex-col rounded-[2rem] bg-white p-7 transition-colors duration-300 hover:bg-leaf lg:min-h-[19rem] lg:rounded-[2.6rem] lg:p-[2.2rem]">
+                  <span className="text-base font-medium text-ink/65">{p.topic}, {readingTime(p)}</span>
+                  <h3 className="mt-3 text-2xl leading-[1.12] font-medium tracking-tight lg:text-[1.9rem]">{p.title}</h3>
+                  <span className="mt-4 block text-base leading-normal font-medium lg:mt-auto lg:pt-[1.6rem] lg:text-[1.1rem]">{p.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* FAQ stays pinned while the closing panel slides over it */}

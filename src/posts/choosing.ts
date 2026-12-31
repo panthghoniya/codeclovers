@@ -221,7 +221,7 @@ export const choosingPosts: Post[] = [
       ] }, after: ["If a company shows you the same template for all five, it is selling a template, not a website."] },
       { heading: "Look at work for local industries", text: [
         "Ask for live links, not a PDF. Open them on your phone. Then ask what the client wanted and what was built for them.",
-        "To show what we mean, here are two of ours. [Zolon Hardware](/project/1) makes aluminium railing systems in Rajkot, and its site leads with products, then manufacturing and quality. [Shapet Induction](/project/3) makes industrial technology, so its site explains the process in more depth. You can see both on our [work page](/work).",
+        "To show what we mean, here are two of ours. [Zolon Hardware](/project/zolon-hardware) makes aluminium railing systems in Rajkot, and its site leads with products, then manufacturing and quality. [Shapet Induction](/project/shapet-induction) makes industrial technology, so its site explains the process in more depth. You can see both on our [work page](/work).",
         "Judge every company this way, including us.",
       ] },
       { heading: "Local company or someone far away?", text: [

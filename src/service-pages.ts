@@ -87,7 +87,7 @@ export const servicePages: ServicePage[] = [
       { name: "Real examples", text: "Zolon Hardware leads with its railing range and then shows how the railings are made. Shapet Induction puts trust on the first screen for buyers in other countries. You can open these and more on our [work page](/work)." },
       { name: "If you already have a website", text: "We can redesign it. We look at which pages bring visitors, keep what works and redirect old addresses so that you do not lose your place on Google. See the [redesign checklist](/blog/website-redesign-services-cost-checklist)." },
     ] },
-    guides: ["website-development-cost-in-india", "website-for-small-business", "web-development-company-in-rajkot"],
+    guides: ["website-development-cost-in-india", "website-for-small-business", "web-development-company-in-rajkot", "what-to-have-ready-before-a-website-project"],
     faqs: [
       { q: "How much does a custom website cost?", a: "It depends on the number of layouts, the features and whether your content is ready. Published prices in India for a basic business website are usually ₹20,000 to ₹50,000. Tell us what you need and we will give you a price for your own site." },
       { q: "How long does it take?", a: "Most websites take between one and three weeks after the plan is agreed. Missing text and photos are the usual cause of delay." },
@@ -127,7 +127,7 @@ export const servicePages: ServicePage[] = [
       { name: "The store belongs to you", text: "The Shopify account, domain and payment gateway should be in your name from the first day. We work with staff access that you can remove at any time." },
       { name: "Shopify is not always the answer", text: "If you quote a different price to each buyer or sell a service, another kind of site may suit you better. Read [Shopify or a custom website](/blog/shopify-or-custom-website) and decide before you pay for a plan." },
     ] },
-    guides: ["shopify-website-development-cost-in-india", "shopify-pricing-india", "hire-shopify-developer-india"],
+    guides: ["shopify-website-development-cost-in-india", "shopify-pricing-india", "hire-shopify-developer-india", "what-a-good-product-page-needs"],
     faqs: [
       { q: "How much does Shopify store development cost?", a: "Published prices in India start around ₹25,000 for a basic store and go to ₹1,20,000 for a standard business store. Custom design costs more. The Shopify plan and payment fees are separate." },
       { q: "Can you improve a store I already have?", a: "Yes. We can review the design, product pages and speed of your present store and suggest what to change first." },
@@ -167,7 +167,7 @@ export const servicePages: ServicePage[] = [
       { name: "No tricks", text: "Bought links, fake reviews and hidden text can bring a penalty that takes a long time to repair. We stay away from them, even when a competitor seems to get away with it." },
       { name: "Ready for AI answers", text: "More people now ask an AI tool before they open a website. Clear facts and direct answers help there too. Read our guide on [generative engine optimization](/blog/generative-engine-optimization-for-small-business)." },
     ] },
-    guides: ["generative-engine-optimization-for-small-business", "why-your-website-feels-slow", "what-to-do-after-your-website-goes-live"],
+    guides: ["submit-website-to-google-search", "generative-engine-optimization-for-small-business", "why-your-website-feels-slow", "what-to-do-after-your-website-goes-live"],
     faqs: [
       { q: "How long does SEO take for a small business?", a: "Expect some months before you see steady results, and longer in a crowded market. Technical fixes can show an effect sooner. Be careful with anyone who promises a date." },
       { q: "Can you guarantee first place on Google?", a: "No, and Google says that nobody can. We can promise clear work, a list of what was done and numbers you can check yourself." },
